@@ -1,1011 +1,418 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nilai Praktikum APSI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<style>
-:root{--o1:#f26a1b;--o2:#ff9d42;--od:#b83e07;--navy:#13263f;--blue:#1f6f8b;--bg:#f4f5f7;--ink:#1b2433;--mute:#667085;--line:#e7e9ee}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:clamp(14px,.3vw + 11px,16.5px)/1.55 Poppins,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--o1);outline-offset:2px}
-[hidden]{display:none!important}
-h1,h2,h3,p{margin:0}
-small{color:var(--mute);font-size:.86em}
-.mute{color:var(--mute)}
-.n{text-align:right}
-/* login */
-.lg{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.lgl{background:linear-gradient(150deg,var(--od),var(--o1) 55%,var(--o2));color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:flex-end}
-.lgl h1{font-size:clamp(30px,3.4vw,48px);line-height:1.1;margin-bottom:10px}
-.lgr{display:grid;place-items:center;padding:32px 20px}
-form{width:100%;max-width:380px}
-form h2{font-size:22px;margin-bottom:4px}
-label{display:block;font-weight:600;margin:14px 0 4px}
-input,select{width:100%;padding:11px 13px;border:1px solid #cfd4dc;border-radius:10px;font:inherit;background:#fff}
-.go{width:100%;margin-top:18px;background:var(--o1);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:600}
-.go:disabled{opacity:.6;cursor:wait}
-.err{color:#b42318;min-height:1.4em;margin-top:10px}
-/* kerangka */
-.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
-aside{background:linear-gradient(170deg,var(--o1),var(--od));color:#fff;border-radius:0 28px 28px 0;padding:24px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.brand{font-weight:700;font-size:20px;padding:0 10px 22px}
-.brand small{display:block;font-weight:400;font-size:11.5px;opacity:.85;color:#fff}
-.mbtn{display:none;background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:8px 16px;font-weight:600}
-nav{display:flex;flex-direction:column;gap:4px;flex:1}
-.ni{background:none;border:0;color:#fff;text-align:left;padding:11px 14px;border-radius:12px;width:100%;font-weight:500}
-.ni:hover{background:rgba(255,255,255,.2)}
-.ni.on{background:#fff;color:var(--od);font-weight:600}
-.out{margin-top:auto;border:1px solid rgba(255,255,255,.5);text-align:center}
-.has-sub{position:relative}
-.sub{display:none;position:absolute;left:calc(100% - 4px);top:-4px;z-index:20;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 12px 32px rgba(19,38,63,.25);padding:8px;width:250px}
-.has-sub.open .sub{display:block}
-@media(hover:hover){.has-sub:hover .sub{display:block}}
-.sub button{display:flex;justify-content:space-between;gap:8px;width:100%;background:none;border:0;padding:9px 12px;border-radius:9px;text-align:left}
-.sub button:hover,.sub button.on{background:#fff1e8;color:var(--od)}
-main{padding:clamp(16px,2.4vw,36px) clamp(16px,2.6vw,40px) 60px;max-width:1800px;width:100%;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.top h1{font-size:clamp(19px,1.6vw,24px)}
-.ghost{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--ink)}
-.tag{font-size:11px;background:#fff1e8;color:var(--od);border-radius:999px;padding:2px 9px;margin-left:8px;font-weight:600;vertical-align:middle}
-/* banner */
-.hero{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;padding:clamp(18px,2vw,30px) clamp(18px,2.2vw,32px);border-radius:22px;background:linear-gradient(120deg,var(--o1),var(--o2));color:#fff;margin-bottom:22px}
-.hero h2{font-size:clamp(20px,1.8vw,26px);margin:2px 0}
-.hero p{font-size:.9em;opacity:.95}
-.hs{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap}
-.hs div{text-align:right}
-.hs small{display:block;color:#fff;opacity:.9}
-.hs b{font-size:clamp(24px,2.4vw,34px);line-height:1.15}
-.asisten{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.2);padding:10px 20px 10px 10px;border-radius:999px}
-.asisten small{display:block;color:#fff;opacity:.9}
-.foto{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--od);display:grid;place-items:center;font-weight:700;overflow:hidden;flex:none}
-.foto img{width:100%;height:100%;object-fit:cover}
-/* panel */
-.panel{background:#fff;border-radius:20px;padding:8px clamp(16px,1.6vw,24px) 10px;border:1px solid var(--line);min-width:0}
-.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0 10px}
-.ph h3,.sh h3{font-size:1.1em;color:var(--navy);border-left:4px solid var(--o1);padding-left:10px}
-/* beranda: [nilai akhir | komponen] [info plug + peringkat] */
-.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,390px);gap:22px;min-height:max(740px,calc(100vh - 210px))}
-.home.solo{grid-template-columns:minmax(0,1fr);min-height:0}
-.hl{display:grid;grid-template-columns:clamp(220px,19vw,290px) minmax(0,1fr);gap:22px}
-.hl .panel{display:flex;flex-direction:column}
-.hl .row{flex:1}
-.hr{position:relative;min-width:0}
-.hri{position:absolute;inset:0;display:flex;flex-direction:column;gap:22px}
-.hri .panel{min-height:0}
-.hri .rank{flex:1;display:flex;flex-direction:column}
-.grade{background:var(--navy);color:#fff;border-radius:22px;padding:28px 20px;display:flex;flex-direction:column;justify-content:space-around;text-align:center;gap:18px}
-.grade small{color:#fff;opacity:.75;display:block;margin-bottom:4px}
-.grade .n1{font-size:clamp(44px,4vw,68px);font-weight:700;line-height:1.1;color:var(--o2)}
-.grade .n2{font-size:clamp(44px,4vw,68px);font-weight:700;line-height:1.1}
-.grade .n3{font-size:clamp(20px,1.8vw,28px);font-weight:600}
-.grade hr{border:0;border-top:1px solid rgba(255,255,255,.2);width:100%;margin:0}
-.row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
-.row:last-child{border:0}
-.row b,.kr b,.rk b{font-weight:600;display:block}
-.row small,.kr small,.rk small{display:block;margin-top:4px}
-.big{font-size:1.4em;font-weight:700;color:var(--od)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.stats div{padding:12px 4px;text-align:center}
-.stats b{display:block;font-size:1.25em;font-weight:700;color:var(--navy);line-height:1.2}
-.pj{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.pj .foto{width:44px;height:44px;background:#fff1e8}
-.pj b{font-weight:600}
-.rkl{overflow:auto;flex:1;min-height:0;padding-bottom:6px}
-.ri{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line)}
-.ri .no{font-weight:700;color:var(--mute)}
-.ri.t3 .no{color:var(--od)}
-.ri.me{background:#fff4ec;border-radius:10px;font-weight:600}
-/* komponen */
-.sek{padding-bottom:8px;min-width:0}
-.sek+.sek{border-top:1px solid var(--line);margin-top:8px}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:18px 0 10px}
-.sh .tot{text-align:right}
-.sh .tot b{font-size:1.5em;color:var(--od);line-height:1.1;display:block}
-.th,.kr,.sr{display:grid;grid-template-columns:1fr 90px 90px 22px;gap:12px;align-items:center}
-.tw2 .th,.tw2 .kr{grid-template-columns:1fr 90px 22px}
-.th{font-size:.78em;color:var(--mute);padding:6px 0;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.05em}
-.komp{border-bottom:1px solid var(--line)}
-.komp:last-child{border:0}
-.kr{padding:16px 0}
-summary{list-style:none;cursor:pointer}
-summary::-webkit-details-marker{display:none}
-.chev{width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:.2s;justify-self:center}
-details[open]>summary .chev{transform:rotate(-135deg)}
-details[open]>summary{background:#fff8f3;margin:0 -12px;padding:16px 12px;border-radius:10px}
-.subs{margin:6px 0 16px 6px;padding:2px 0 4px 16px;border-left:3px solid var(--o2);font-size:.9em}
-.sr{padding:8px 0;border-bottom:1px dashed var(--line)}
-.sr.h{color:var(--mute);font-size:.8em;text-transform:uppercase;letter-spacing:.05em}
-.sr.t{font-weight:700;border:0;color:var(--od)}
-.cat{padding:12px 0;color:var(--mute);font-size:.92em}
-details.grup>summary{color:var(--blue);font-weight:600;padding:14px 0}
-.sc{overflow-x:auto;padding-bottom:8px}
-.tb{width:100%;border-collapse:collapse;font-size:.9em}
-.tb th{color:var(--mute);font-weight:500;padding:8px;text-align:right;white-space:nowrap}
-.tb td{padding:9px 8px;text-align:right;border-top:1px solid var(--line)}
-.tb th:first-child,.tb td:first-child{text-align:left}
-.tb .me td{background:#fff4ec;font-weight:600}
-.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.seg{display:flex;background:#e9ebef;border-radius:999px;padding:3px}
-.seg button{border:0;background:none;padding:6px 16px;border-radius:999px;color:var(--mute);font-weight:500}
-.seg button[aria-pressed=true]{background:var(--o1);color:#fff}
-.sel{width:auto;border:0;background:#e9ebef;border-radius:999px;padding:8px 14px;font-weight:500}
-.rkg{columns:2 420px;column-gap:44px}
-.rk{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.rk .no{font-weight:700;color:var(--o1);font-size:1.2em}
-.empty{padding:28px 0;color:var(--mute)}
-.tb th.l,.tb td.l{text-align:left}
-.tb td.b{font-weight:700;color:var(--od)}
-.klik{cursor:pointer}
-.klik:hover td{background:#fff8f3}
-.lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--navy);text-align:left}
-.srch{width:auto;min-width:220px;border:0;background:#e9ebef;border-radius:999px;padding:8px 16px}
-.hint{font-size:.85em;color:var(--mute);margin-top:16px}
-/* mode asisten */
-.app.as{display:block}
-.app.as aside{display:none}
-.app.as main{max-width:none;padding:0 clamp(12px,1.6vw,28px) 40px}
-.asbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);margin:0 calc(-1*clamp(12px,1.6vw,28px)) 18px;padding:10px clamp(12px,1.6vw,28px)}
-.brand2{font-weight:700;font-size:1.15em;color:var(--od);line-height:1.2}
-.brand2 small{display:block;font-weight:400;font-size:.7em;color:var(--mute)}
-.asnav{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:4px;flex:1;flex-wrap:wrap}
-.asnav button{background:none;border:0;padding:8px 18px;border-radius:999px;font-weight:500;color:var(--mute)}
-.asnav button:hover{background:#f1f3f6}
-.asnav button.on{background:var(--o1);color:#fff;font-weight:600}
-.asr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:16px;padding-left:16px;border-left:1px solid var(--line)}
-.xs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:20px}
-.xs>div{background:#fff;padding:14px 18px}
-.xs small{display:block;margin-bottom:2px}
-.xs b{font-size:1.5em;font-weight:700;color:var(--navy);line-height:1.2}
-.xgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;min-height:600px;margin-bottom:20px}
-.fillh{position:relative;min-width:0}
-.fillh>.panel{position:absolute;inset:0;display:flex;flex-direction:column}
-.xscr{overflow:auto;flex:1;min-height:0}
-.xrow3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.xscr2{max-height:340px;overflow:auto}
-.xli{padding:9px 0;border-bottom:1px solid var(--line)}
-.xli small{display:block}
-.xlist{columns:3 340px;column-gap:36px}
-.xrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.xrow small{display:block}
-.xr2{text-align:right}
-.xtag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
-.xtag.gugur{background:#fee4e2;color:#b42318}
-.xtag.magang{background:#e0f2fe;color:#0a5c8a}
-.xgm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:20px}
-.xgm h3{font-size:1em;color:var(--navy);margin:10px 0 8px}
-.xchips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}
-.xchip{background:#eef2f7;border:0;border-radius:999px;padding:5px 12px;color:var(--navy);font-weight:500}
-.xchip:hover{background:#e0e7f0}
-.xas{display:flex;gap:10px;align-items:center}
-.xas .foto{width:38px;height:38px;font-size:.8em}
-.tabsb{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:18px}
-.tabsb button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 16px;font-weight:500;color:var(--mute)}
-.tabsb button[aria-selected=true]{color:var(--od);border-color:var(--o1);font-weight:600}
-.pjs{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:4px 0 12px}
-.xq{width:min(100%,240px);border-radius:999px;background:#e9ebef;border:0;padding:8px 14px}
-.dt{width:100%;border-collapse:collapse;font-size:.92em}
-.dt th{color:var(--mute);font-weight:500;padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);vertical-align:bottom}
-.dt td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
-.dt .l{text-align:left}
-.dt .b{font-weight:700}
-.dt th small{display:block;font-weight:400}
-.dt th.op{background:#fff8f3}
-.dt th.sbh,.dt td.sbc{background:#fffaf5}
-.dt tr.gug td{color:var(--mute);background:#fafafa}
-.dt tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;color:var(--navy)}
-.dt .lnk{color:var(--blue);text-decoration:underline;text-align:left}
-.xnm>div{padding:2px 0;white-space:nowrap}
-.xtg{background:none;border:0;padding:0;font:inherit;color:var(--navy);font-weight:600;cursor:pointer;white-space:nowrap}
-@media(max-width:1100px){
- .xgrid,.xrow3{grid-template-columns:minmax(0,1fr)}
- .xgrid{min-height:0}
- .fillh{position:static}
- .fillh>.panel{position:static;max-height:560px}
-}
-@media(min-width:1180px){
- .dua{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;align-items:start}
- .dua>.sek+.sek{border-top:0;margin-top:0}
- .dua>.full{grid-column:1/-1}
- .dua>.sek.full{border-top:1px solid var(--line);margin-top:8px}
-}
-@media(max-width:1280px){
- .home{grid-template-columns:minmax(0,1fr);min-height:0}
- .hr{position:static}
- .hri{position:static;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
- .rkl{max-height:440px}
-}
-@media(max-width:860px){
- .lg{grid-template-columns:1fr}.lgl{min-height:200px}
- .app{display:block}
- aside{position:sticky;top:0;z-index:30;height:auto;max-height:100vh;overflow:auto;border-radius:0 0 22px 22px;padding:12px 16px}
- .brandrow{display:flex;justify-content:space-between;align-items:center}
- .brand{padding:0}
- .mbtn{display:block}
- nav{display:none;padding-top:12px;flex:none}
- aside.open nav{display:flex}
- .sub{position:static;width:100%;margin-top:4px;box-shadow:none}
- .out{margin-top:8px}
- .hl,.hri{grid-template-columns:1fr}
- .th,.kr,.sr{grid-template-columns:1fr 62px 66px 18px;gap:8px}
- .tw2 .th,.tw2 .kr{grid-template-columns:1fr 72px 18px}
- .hs div{text-align:left}
- .row{padding:16px 0}
-}
-</style>
-</head>
-<body>
+/**
+ * BACKEND DASHBOARD NILAI PRAKTIKUM APSI (v6)
+ * Membaca spreadsheet nilai langsung tiap ada permintaan, jadi selalu terbaru.
+ */
 
-<div class="lg" id="login">
-  <div class="lgl">
-    <p>Laboratorium Analisis &amp; Perancangan Sistem Informasi</p>
-    <h1>Nilai Praktikum APSI</h1>
-    <p>UPN “Veteran” Yogyakarta · 2026</p>
-  </div>
-  <div class="lgr">
-    <form id="form" autocomplete="off">
-      <h2>Masuk</h2>
-      <p class="mute">Gunakan data praktikan untuk melihat nilaimu.</p>
-      <label for="plug">Plug</label><select id="plug" required></select>
-      <label for="nim">NIM</label><input id="nim" inputmode="numeric" required>
-      <label for="nama">Nama lengkap</label><input id="nama" required>
-      <p class="err" id="err" role="alert"></p>
-      <button class="go" id="go" type="submit">Lihat nilai</button>
-      <p class="hint">Pernah gak ready?.</p>
-    </form>
-  </div>
-</div>
-
-<div class="app" id="app" hidden>
-  <aside id="side">
-    <div class="brandrow">
-      <div class="brand">APSI<small>Dashboard nilai praktikan</small></div>
-      <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    </div>
-    <nav id="nav"></nav>
-  </aside>
-  <main id="main"></main>
-</div>
-
-<script>
-// ====== GANTI DENGAN URL WEB APP DARI APPS SCRIPT (berakhiran /exec) ======
-const API_URL = 'https://script.google.com/macros/s/AKfycbzbQ9fspHzJWtCcst1PNt5OjQf3XaTzggkLmUiYQa72d3PWodhWuCoXWUs_QSel3TlG/exec';
-const KATA_ASISTEN = 'asisten';   // samakan dengan KATA_ASISTEN di Code.gs
-// =========================================================================
-
-const $ = id => document.getElementById(id);
-const PLUGS = 'ABCDEFGHIKLMNOPQRS'.split('');            // tidak ada J
-const ACARA = {1:[1,2],2:[3],3:[4],4:[5],5:[6],6:[7],7:[8],8:[9],9:[10]};
-const JUDUL_ACARA = {
-  1:'Analisis dan Kebutuhan Sistem Informasi & Data Flow Diagram', 2:'Entity Relationship Diagram',
-  3:'Flowchart dan Database Management System', 4:'Desain User Interface', 5:'Desain User Experience',
-  6:'Pengujian Sistem Informasi', 7:'Arsitektur Sistem Informasi', 8:'Website', 9:'Manajemen Proyek Sistem Informasi'
+// ====== 1. ID SPREADSHEET TIAP PLUG (plug J memang tidak ada) ======
+const PLUG_MAP = {
+  A: '1wLt0gl-w8WkjFe1gx1YRKa2ZBdOjZ0diB8JSUx3SG7M',
+  B: '1_gWaeAtaao2Q-dkKlqGt1WcPxMXdbAus0L8Kb-uFpOg',
+  C: '1O6dXBNZMiahJVrXQ8Pd55Saq96yMRvt48rEqHnZZSIw',
+  D: '1EV-HaY7-5qqeUggZbCrNAakAAJPHC1-c3MMxRx1ewNM',
+  E: '1Re4hiH-eaWF3DNybIb33Q41wdGQZONgHd4dHpGnjiRw',
+  F: '1Fc6V8ByNdsXNwaxLYhHBS0kaNbUcs4IjS6CX93PSEJA',
+  G: '1HQT2U4gMt5S9C8gXobfF_wHde8mBeB8Y61dL5HJlrxM',
+  H: '1EBWqLfqRIyUNUcvHAkS4jfUaHbtx6ZalzZJjDYAcTx8',
+  I: '1YSkRSh0PEwkZlnsQq1sshYTrP7e4GYODnUxVUUHV7ew',
+  K: '1JE81GBSURqG0mnZAO3IIao2bkId2GE0BgQKuTB5KZso',
+  L: '19PEmdLD18bWY0PKnXLcr5Lp_XHETIY-HR-cftSLY3hs',
+  M: '18WCU860cpYy08RWTep0rXIZMRdrmBQHKNlySjoENHDo',
+  N: '1EdUekFzqZeFq9SedRKT7fd3bdHgoc4KWydzjAprss40',
+  O: '1TnsUnx_R82E6TPO-VJCQZGWJMhhz1DOjIWswshhZ23Y',
+  P: '1xZ1PQBeBt0pkL68Q5V3Ew6Am707Rd-pZa1oHYuwfJ3M',
+  Q: '1xAzvsnDjdUsVhWKG9OyPQmWWsoYC8f6o2gvK8bthGcE',
+  R: '1kLkV_FGnuOU_PgvK-ywz59l650fM3yNRzR9zGwYzZKU',
+  S: '1J2t0A3g97iSyRltZa3gPn1AOHgWxhxXD9OaVUzR--WA'
 };
-const DESC = {
-  'pretest':'Tes awal sebelum praktikum', 'tugas modul':'Pengerjaan tugas modul',
-  'asistensi':'Penilaian saat sesi asistensi', 'laporan sementara':'Laporan hasil praktikum modul',
-  'responsi tulis (ets)':'Ujian tulis', 'presentasi (eas)':'Presentasi dan tanya jawab', 'laporan resmi':'Laporan akhir project'
-};
-// kode & warna asisten (nama dalam huruf kecil)
-const KODE = {
-  'pratama surya dinata':['SY','#1e00ff'], 'muhammad ikhsan nur ardhiansyah':['IN','#041d56'], 'yulia rahayu simatupang':['YS','#6c3303'],
-  'lucky setiawan salim':['KY','#2fd0da'], 'yanisa riskifitrianova sukowati':['YA','#ffd966'], 'adelia nashwa rakhili':['AN','#c40160'],
-  'alkayyisa hibatillah hasanin':['AH','#38761d'], 'tanasya zalza bela firzty':['TZ','#dd9b9b'], 'ira alivia kardiana':['AV','#c8d9e6'],
-  'akbar jalu kuncoro':['AB','#c7b7f7']
-};
-let D = null, AS = null, view = 'home', rm = { m: 'kuis', s: 'urut' };
-(function () {
-  const s = $('plug'); s.append(new Option('Pilih plug', '', true, true)); s.options[0].disabled = true;
-  PLUGS.forEach(p => s.append(new Option('Plug ' + p, p)));
-})();
 
-function el(tag, cls, ...kids) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  kids.flat().forEach(k => { if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k)); });
-  return e;
-}
-const num = s => parseFloat(String(s == null ? '' : s).replace(',', '.'));
-const fmt = n => isNaN(n) ? '–' : n.toLocaleString('id-ID', { maximumFractionDigits: 2 });
-const PCT = /\(?\s*(?:max\s*)?\d+(?:[.,]\d+)?\s*%\s*\)?/gi;
-const base = h => h.replace(PCT, '').replace(/\s+/g, ' ').trim().toLowerCase();
-const judul = h => h.replace(PCT, '').replace(/\s+/g, ' ').trim();
-const bobot = h => { const m = h.match(/(\d+(?:[.,]\d+)?)\s*%/); return m ? parseFloat(m[1].replace(',', '.')) : NaN; };
-const own = t => t.rows.find(r => r.me);
+// ====== 2. TAB YANG TIDAK MAU DITAMPILKAN (nama tab persis) ======
+// Contoh: ['Rubrik', 'DBMS']
+const TAB_DISEMBUNYIKAN = [];
 
-// ---------- login ----------
-async function panggil(c) {
-  if (!API_URL || API_URL.indexOf('GANTI') >= 0) throw new Error('API_URL di index.html belum diisi dengan URL Web App.');
-  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 60000);
-  let teks;
+// ====== 3. (OPSIONAL) PETA MODUL -> NAMA TAB ======
+// Kosongkan {} = modul dinomori otomatis sesuai urutan tab yang punya kolom
+// "Pretest" dan "Laporan Sementara". Kalau nomornya geser, isi manual, contoh:
+// {1:'Use Case', 2:'DFD', 3:'ERD', 4:'Flowchart', 5:'UI', 6:'UX', 7:'Pengujian', 8:'LAN', 9:'Modul 9', 10:'Modul 10'}
+const TAB_MODUL = {};
+
+// ====== 4. CACHE (detik) ======
+// Data tab disimpan sementara supaya login beruntun cepat. Perubahan di spreadsheet
+// baru terlihat maksimal sekian detik kemudian. Isi 0 untuk mematikan cache.
+const CACHE_DETIK = 60;
+
+// ====== 5. MODE ASISTEN ======
+// Login asisten: kolom "Nama" diisi KATA_ASISTEN dan NIM diisi NIM asisten (harus ada di daftar ini).
+// Asisten lalu melihat daftar seluruh praktikan di plug yang dipilih dan bisa membuka dashboard tiap praktikan.
+const KATA_ASISTEN = 'asisten';
+const ASISTEN = {
+  '122230158': 'Tanasya Zalza Bela Firzty',
+  '122230195': 'Ira Alivia Kardiana',
+  '122230074': 'Yulia Rahayu Simatupang',
+  '122230058': 'Muhammad Ikhsan Nur Ardhiansyah',
+  '122230100': 'Alkayyisa Hibatillah Hasanin',
+  '122230048': 'Pratama Surya Dinata',
+  '122230232': 'Akbar Jalu Kuncoro',
+  '122230090': 'Lucky Setiawan Salim',
+  '122230096': 'Adelia Nashwa Rakhili',
+  '122230093': 'Yanisa Riskifitrianova Sukowati'
+};
+
+// ====== JANGAN UBAH DI BAWAH INI ======
+
+function doGet(e) {
+  let out;
   try {
-    const r = await fetch(API_URL + '?' + new URLSearchParams(c), { signal: ctl.signal });
-    teks = await r.text();
-  } catch (e) {
-    throw new Error(e.name === 'AbortError'
-      ? 'Server terlalu lama merespons (lebih dari 60 detik). Coba lagi.'
-      : 'Server tidak bisa dihubungi. Lapor kak asisten!');
-  } finally { clearTimeout(to); }
-  let d;
-  try { d = JSON.parse(teks); }
-  catch (e) { throw new Error('Lapor kak asisten!'); }
-  if (d.ok && !d.tabs && d.view !== 'dosen') throw new Error('Backend masih versi lama. Di Apps Script: Deploy, Kelola deployment, Versi baru.');
-  return d;
+    const p = (e && e.parameter) || {};
+    out = norm_(p.nama) === norm_(KATA_ASISTEN) ? asisten_(p) : login_(p.plug, p.nim, p.nama, false);
+  } catch (err) {
+    console.error(err.stack || err);
+    out = { ok: false, message: 'Terjadi kesalahan server: ' + err.message };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out))
+    .setMimeType(ContentService.MimeType.JSON);
 }
-async function masuk(c, reload) {
-  $('err').textContent = ''; $('go').disabled = true;
-  try {
-    const d = await panggil(c);
-    if (!d.ok) throw new Error(d.message);
-    sessionStorage.setItem('apsi', JSON.stringify(c));
-    if (d.view === 'dosen') { mulaiAsisten(d, c); return; }
-    D = d; AS = null; clearInterval(timer); if (!reload) view = 'home';
-    tampil();
-  } catch (e) {
-    if (reload) alert('Gagal memuat ulang: ' + e.message);
-    else {
-      sessionStorage.removeItem('apsi');
-      $('login').hidden = false; $('app').hidden = true;
-      $('err').textContent = e.message;
+
+// Jalankan sekali: memberi izin akses + menampilkan nama-nama tab
+function tesAkses() {
+  const id = Object.keys(PLUG_MAP).map(k => PLUG_MAP[k]).filter(x => x && x.indexOf('ISI_') !== 0)[0];
+  const ss = SpreadsheetApp.openById(id);
+  Logger.log('Berhasil membuka: ' + ss.getName());
+  ss.getSheets().forEach((s, i) => Logger.log((i + 1) + '. ' + s.getName()));
+}
+
+// Jalankan dari editor untuk mensimulasikan login & melihat tab apa yang terdeteksi
+function tesLogin() {
+  const t0 = Date.now();
+  const h = login_('A', '122240066', 'Mahmud Shiroth');   // ganti dengan data praktikan Plug A
+  Logger.log('Selesai dalam ' + (Date.now() - t0) + ' ms');
+  Logger.log('ok = ' + h.ok + (h.message ? ' | ' + h.message : ''));
+  if (!h.ok) return;
+  const T = h.tabs, nm = x => (x ? x.name : 'TIDAK TERDETEKSI');
+  Logger.log('Ukuran data: ' + JSON.stringify(h).length + ' karakter');
+  Logger.log('Rekap: ' + nm(T.rekap) + ' | Responsi: ' + nm(T.responsi) + ' | Project: ' + nm(T.project) + ' | Rekap modul: ' + nm(T.rekapModul));
+  Logger.log('Modul: ' + Object.keys(T.modul).map(n => n + '=' + T.modul[n].name).join(' | '));
+  Logger.log('Asisten: ' + JSON.stringify(h.asisten));
+}
+
+// Diagnosa: lihat bagaimana tiap tab dibaca (jalankan dari editor, lalu lihat Log eksekusi)
+function tesTab() {
+  const PLUG = 'A', NIM = '122240066';   // ganti dengan plug & NIM praktikan yang bermasalah
+  const ss = SpreadsheetApp.openById(PLUG_MAP[PLUG]);
+  ss.getSheets().forEach(sh => {
+    const nm = '[' + sh.getName() + '] ';
+    const v = ambilNilai_(sh);
+    if (!v) { Logger.log(nm + 'DILEWATI: tidak ada kolom "NIM" di 40 baris pertama'); return; }
+    const semua = parseSheet_(sh, '', true);
+    if (!semua) {
+      let hRow = -1, nimCol = -1;
+      for (let i = 0; i < Math.min(40, v.length) && hRow < 0; i++) for (let c = 0; c < v[i].length; c++) if (norm_(v[i][c]) === 'nim') { hRow = i; nimCol = c; break; }
+      Logger.log(nm + 'GAGAL DIBACA: kolom NIM di baris ' + (hRow + 1) + ' kolom ' + (nimCol + 1) + ', tetapi tidak ada angka NIM di bawahnya. Isi 4 baris di bawah judul: ' + JSON.stringify(v.slice(hRow + 1, hRow + 5).map(r => r.slice(Math.max(0, nimCol - 1), nimCol + 3))));
+      return;
     }
-  } finally { $('go').disabled = false; }
-}
-$('form').addEventListener('submit', ev => {
-  ev.preventDefault();
-  sessionStorage.removeItem('apsi_t'); D = null; AS = null; clearInterval(timer);
-  masuk({ plug: $('plug').value, nim: $('nim').value.trim(), nama: $('nama').value.trim() }, false);
-});
-function keluar() { sessionStorage.removeItem('apsi'); sessionStorage.removeItem('apsi_t'); D = null; AS = null; clearInterval(timer); $('app').hidden = true; $('login').hidden = false; $('nama').value = ''; }
-$('nama').addEventListener('input', () => { $('plug').required = $('nama').value.trim().toLowerCase() !== KATA_ASISTEN.toLowerCase(); });
-$('mbtn').onclick = () => { const o = $('side').classList.toggle('open'); $('mbtn').setAttribute('aria-expanded', o); };
-
-// ---------- komponen & sub komponen ----------
-function parseKomp(t, mainRe, endRe) {
-  const mains = [], extra = {}; let cur = null;
-  t.headers.forEach((h, i) => {
-    const b = base(h);
-    if (mainRe.test(b)) { cur = { label: judul(h), w: bobot(h), i, subs: [] }; mains.push(cur); }
-    else if (endRe.test(b)) { cur = null; extra[b] = i; }
-    else if (cur) cur.subs.push({ label: judul(h), w: bobot(h), i });
+    const mine = parseSheet_(sh, NIM);
+    Logger.log(nm + 'peran=' + (peranTab_(semua.data.headers) || 'TIDAK DIKENALI') + ' | praktikan=' + semua.data.rows.length + ' | NIM ' + NIM + (mine ? ' ditemukan' : ' TIDAK ditemukan'));
+    Logger.log('    judul: ' + semua.data.headers.slice(0, 28).join(' | '));
   });
-  return { mains, extra };
 }
 
-function subTabel(subs, me) {
-  let total = 0;
-  const rows = subs.map(s => {
-    const sk = num(me.v[s.i]), nl = sk > 5 ? sk : sk / 5 * 100, k = isNaN(s.w) ? NaN : nl * s.w / 100;
-    if (!isNaN(k)) total += k;
-    return el('div', 'sr', el('span', '', s.label), el('span', 'n', isNaN(s.w) ? '–' : fmt(s.w) + '%'), el('span', 'n', fmt(k)), el('span'));
+// Ambil nilai tampilan sebuah tab (dengan cache). Tab tanpa kolom NIM (misal rubrik) dilewati cepat.
+function ambilNilai_(sh) {
+  const lr = sh.getLastRow(), lc = sh.getLastColumn();
+  if (lr < 2 || lc < 1) return null;
+  let cache = null;
+  const key = 'v_' + sh.getParent().getId() + '_' + sh.getSheetId();
+  if (CACHE_DETIK > 0) {
+    cache = CacheService.getScriptCache();
+    const hit = cache.get(key);
+    if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  }
+  const atas = sh.getRange(1, 1, Math.min(40, lr), lc).getDisplayValues();
+  if (!atas.some(r => r.some(c => norm_(c) === 'nim'))) return null;
+  const v = lr <= 40 ? atas : sh.getDataRange().getDisplayValues();
+  if (cache) {
+    try { const s = JSON.stringify(v); if (s.length < 90000) cache.put(key, s, CACHE_DETIK); } catch (e) {}
+  }
+  return v;
+}
+
+// Cari tulisan GUGUR / MAGANG di baris praktikan (biasanya di samping tabel, di luar kolom judul)
+function stat_(row) {
+  let st = '';
+  row.forEach(x => {
+    const t = String(x);
+    if (/\bgugur\b/i.test(t)) st = 'GUGUR';
+    else if (!st && /\bmagang\b/i.test(t)) st = 'MAGANG';
   });
-  return el('div', 'subs',
-    el('div', 'sr h', el('span', '', 'Sub komponen'), el('span', 'n', 'Bobot'), el('span', 'n', 'Kontribusi'), el('span')),
-    rows,
-    el('div', 'sr t', el('span', '', 'Nilai komponen'), el('span'), el('span', 'n', fmt(total)), el('span')));
+  return st;
 }
 
-// sw = total bobot satu seksi (bobot relatif); sinB = tanpa kolom bobot (mode 2 kolom)
-function komp(m, me, sw, sinB) {
-  const val = num(me.v[m.i]), subs = m.subs.filter(s => (me.v[s.i] || '') !== '');
-  const bw = isNaN(m.w) ? NaN : (sw ? m.w / sw * 100 : m.w), ds = DESC[base(m.label)];
-  const head = [el('div', '', el('b', '', m.label), ds ? el('small', '', ds) : null),
-    sinB ? null : el('span', 'n', isNaN(bw) ? '–' : fmt(bw) + '%'), el('span', 'n big', fmt(val)), subs.length ? el('span', 'chev') : el('span')];
-  if (!subs.length) return el('div', 'komp', el('div', 'kr', head));
-  return el('details', 'komp', el('summary', 'kr', head), subTabel(subs, me));
+function norm_(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function clean_(s) {
+  return String(s == null ? '' : s).replace(/\s*\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
 }
 
-function seksi(jd, mains, total, me) {
-  const sw = mains.reduce((s, m) => s + (isNaN(m.w) ? 0 : m.w), 0);
-  return el('section', 'sek',
-    el('div', 'sh', el('h3', '', jd), el('div', 'tot', el('small', '', 'Nilai ' + jd.toLowerCase()), el('b', '', fmt(total)))),
-    el('div', 'th', el('span', '', 'Komponen'), el('span', 'n', 'Bobot'), el('span', 'n', 'Nilai'), el('span')),
-    mains.map(m => komp(m, me, sw)));
-}
+function login_(plug, nim, nama, bypass) {
+  plug = String(plug || '').trim().toUpperCase();
+  nim = String(nim || '').trim();
+  const namaN = norm_(nama);
+  const modeAsisten = bypass === true;   // true hanya dari asisten_() setelah NIM asisten diverifikasi
+  if (!plug || !nim || (!modeAsisten && !namaN)) return { ok: false, message: 'Plug, NIM, dan nama wajib diisi.' };
 
-function grupTabel(t, cols) {
-  if (t.rows.length < 2) return null;
-  const th = el('tr', '', el('th', '', 'Nama'), cols.map(c => el('th', '', c[0])));
-  const tb = t.rows.map(r => el('tr', r.me ? 'me' : '', el('td', '', r.nama), cols.map(c => el('td', '', fmt(num(r.v[c[1]]))))));
-  return el('details', 'grup', el('summary', '', 'Lihat nilai kelompok (' + t.rows.length + ' anggota)'), el('div', 'sc', el('table', 'tb', el('thead', '', th), el('tbody', '', tb))));
-}
+  const id = PLUG_MAP[plug];
+  if (!id || id.indexOf('ISI_') === 0) return { ok: false, message: 'Data Plug ' + plug + ' belum tersedia.' };
 
-function heroBand(kicker, title, stats) {
-  return el('section', 'hero', el('div', '', el('p', '', kicker), el('h2', '', title)),
-    el('div', 'hs', stats.filter(s => s).map(s => el('div', '', el('small', '', s[0]), el('b', '', fmt(s[1]))))));
-}
+  const ss = SpreadsheetApp.openById(id);
+  const hasil = [];
+  ss.getSheets().forEach(sh => {
+    if (TAB_DISEMBUNYIKAN.indexOf(sh.getName()) >= 0) return;
+    const r = parseSheet_(sh, nim);
+    if (r) hasil.push(r);
+  });
 
-// ---------- beranda ----------
-function foto(a) {
-  const ph = el('div', 'foto'), img = new Image(); let coba = 0;
-  const k = KODE_NIM[a.nim] || KODE[a.nama.toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim()];
-  const ini = () => {
-    ph.replaceChildren(k ? k[0] : a.nama.split(' ').slice(0, 2).map(x => x[0]).join(''));
-    if (k) { const c = parseInt(k[1].slice(1), 16), L = .299 * (c >> 16) + .587 * (c >> 8 & 255) + .114 * (c & 255); ph.style.background = k[1]; ph.style.color = L > 150 ? '#1b2433' : '#fff'; }
+  if (!hasil.length) return { ok: false, message: 'NIM tidak ditemukan pada Plug ' + plug + '.' };
+  const cocok = modeAsisten ? hasil[0].nama : hasil.map(r => r.nama).filter(n => norm_(n) === namaN)[0];
+  if (!cocok) return { ok: false, message: 'Nama tidak sesuai dengan NIM. Tulis nama lengkap persis seperti di daftar praktikan.' };
+
+  const S = susunTab_(hasil);
+  return {
+    ok: true,
+    mode: modeAsisten ? 'asisten' : 'praktikan',
+    user: { nim: nim, nama: cocok, plug: plug, kelompok: S.kelompok },
+    asisten: S.asisten,
+    info: S.info,
+    tabs: S.tabs,
+    updated: new Date().toISOString()
   };
-  img.alt = a.nama;
-  img.onerror = () => { if (!coba) { coba = 1; img.src = 'foto/' + a.nim + '.png'; } else ini(); };
-  if (a.nim) { img.src = 'foto/' + a.nim + '.jpg'; ph.append(img); } else ini();
-  return ph;
 }
-function pjMilik() { const k = parseInt(D.user.kelompok); return isNaN(k) ? 0 : (k <= 3 ? 1 : 2); }
 
-function infoPlug() {
-  const I = D.info, u = D.user, p = el('section', 'panel');
-  const nilai = I.ranking.map(x => num(x.na)).filter(x => !isNaN(x));
-  const rata = nilai.length ? nilai.reduce((a, b) => a + b, 0) / nilai.length : NaN;
-  const st = (a, b) => el('div', '', el('b', '', b), el('small', '', a));
-  p.append(el('div', 'ph', el('h3', '', 'Informasi Plug ' + u.plug)),
-    el('div', 'stats', st('Praktikan', I.ranking.length), st('Laki-laki', I.laki), st('Perempuan', I.perempuan),
-      st('Kelompok', I.kelompok), st('Rata-rata', fmt(rata)), st('Tertinggi', fmt(nilai.length ? Math.max(...nilai) : NaN))));
-  [1, 2].forEach(n => {
-    const a = D.asisten && D.asisten[n]; if (!a) return;
-    const rentang = n === 1 ? 'Kelompok 1–' + Math.min(3, I.kelompok) : (I.kelompok >= 4 ? 'Kelompok 4–' + I.kelompok : '');
-    p.append(el('div', 'pj', foto(a), el('div', '', el('b', '', a.nama, pjMilik() === n ? el('span', 'tag', 'Asistenmu') : null), el('small', '', 'PJ ' + n + (rentang ? ' · ' + rentang : '')))));
+// Kenali peran sebuah tab dari judul kolomnya
+function peranTab_(headers) {
+  const h = norm_(headers.join(' '));
+  if (h.indexOf('hakikat') >= 0) return 'rekap';
+  if (h.indexOf('nilai keseluruhan kuis') >= 0) return 'rekapModul';
+  if (h.indexOf('nilai akhir project based') >= 0 || (h.indexOf('laporan resmi') >= 0 && h.indexOf('tugas besar') >= 0)) return 'project';
+  if (h.indexOf('responsi tulis') >= 0 || h.indexOf('presentasi') >= 0) return 'responsi';
+  if (h.indexOf('pretest') >= 0 && h.indexOf('laporan sementara') >= 0) return 'modul';
+  return '';
+}
+
+// Kenali peran tiap tab dari isi judul kolomnya
+function susunTab_(hasil) {
+  const tabs = { modul: {} };
+  const urut = [];
+  let asisten = null, kelompok = '', info = null;
+  hasil.forEach(r => {
+    const d = r.data, p = peranTab_(d.headers);
+    if (p === 'rekap' && !tabs.rekap) { tabs.rekap = d; asisten = r.asisten; kelompok = r.kelompok; info = r.info; }
+    else if (p === 'rekapModul') tabs.rekapModul = d;
+    else if (p === 'project') tabs.project = d;
+    else if (p === 'responsi') tabs.responsi = d;
+    else if (p === 'modul') urut.push(d);
   });
-  return p;
-}
-
-function peringkat() {
-  const I = D.info;
-  return el('section', 'panel rank', el('div', 'ph', el('h3', '', 'Peringkat Plug ' + D.user.plug), el('small', '', 'Berdasarkan nilai akhir')),
-    el('div', 'rkl', I.ranking.map(x => el('div', 'ri' + (x.me ? ' me' : '') + (x.r <= 3 ? ' t3' : ''), el('span', 'no', x.r), el('span', '', x.nama), el('span', '', fmt(num(x.na)), x.hk ? el('small', '', '  ' + x.hk) : null)))));
-}
-
-function beranda() {
-  const u = D.user, w = el('div'), pj = pjMilik(), a = D.asisten && D.asisten[pj];
-  w.append(el('section', 'hero',
-    el('div', '', el('p', '', 'Selamat datang'), el('h2', '', u.nama), el('p', '', 'NIM ' + u.nim + ' · Plug ' + u.plug + (u.kelompok ? ' · Kelompok ' + u.kelompok : ''))),
-    a ? el('div', 'asisten', foto(a), el('div', '', el('small', '', 'Asisten pembimbing · PJ ' + pj), el('b', '', a.nama))) : null));
-  const t = D.tabs.rekap;
-  if (!t) { w.append(el('p', 'empty', 'Data rekap belum tersedia.')); return w; }
-  const me = own(t);
-  const cari = key => { const i = t.headers.findIndex(h => base(h) === key); return i < 0 ? null : { v: me.v[i], w: bobot(t.headers[i]) }; };
-  const defs = [['ets', 'ETS', 'Responsi tulis'], ['eas', 'EAS', 'Presentasi dan tanya jawab'], ['quiz', 'Quiz', 'Pretest dan tugas modul'], ['tugas', 'Tugas', 'Asistensi dan laporan sementara'], ['project based', 'Project Based', 'Tugas besar dan laporan resmi']];
-  const rows = [];
-  defs.forEach(d => {
-    const c = cari(d[0]); if (!c) return;
-    rows.push(el('div', 'row', el('div', '', el('b', '', d[1]), el('small', '', d[2] + (isNaN(c.w) ? '' : ' · bobot ' + fmt(c.w) + '%'))), el('span', 'big', c.v === '' ? '–' : fmt(num(c.v)))));
-  });
-  const pt = cari('poin tambahan'), aw = cari('nilai awal'), na = cari('nilai akhir'), hk = cari('hakikat');
-  rows.push(el('div', 'row', el('div', '', el('b', '', 'Poin tambahan'), el('small', '', 'Nilai tambahan dari asisten')), el('span', 'big', pt && pt.v !== '' ? '+' + fmt(num(pt.v)) : '0')));
-  if (aw) rows.push(el('div', 'row', el('b', '', 'Nilai awal'), el('span', 'big', fmt(num(aw.v)))));
-  const mine = D.info && D.info.ranking.find(x => x.me);
-  const kiri = el('div', 'hl',
-    el('div', 'grade',
-      el('div', '', el('small', '', 'Nilai akhir'), el('div', 'n1', na ? fmt(num(na.v)) : '–')), el('hr'),
-      el('div', '', el('small', '', 'Hakikat'), el('div', 'n2', hk && hk.v ? hk.v : '–')),
-      mine ? [el('hr'), el('div', '', el('small', '', 'Peringkat di Plug ' + u.plug), el('div', 'n3', mine.r + ' dari ' + D.info.ranking.length))] : null),
-    el('section', 'panel', el('div', 'ph', el('h3', '', 'Komponen Nilai')), rows));
-  w.append(el('div', 'home' + (D.info ? '' : ' solo'), kiri, D.info ? el('div', 'hr', el('div', 'hri', infoPlug(), peringkat())) : null));
-  return w;
-}
-
-// ---------- acara / modul ----------
-function pilihModul(a) {   // acara berisi 2 modul dengan nilai sama -> tampilkan satu (yang datanya paling lengkap)
-  let best = null, skor = -1;
-  ACARA[a].forEach(n => {
-    const t = D.tabs.modul[n]; if (!t) return;
-    const me = own(t), s = me.v.filter(x => x !== '').length;
-    if (s > skor) { skor = s; best = n; }
-  });
-  return best;
-}
-
-function acaraView(a) {
-  const n = pilihModul(a), t = n && D.tabs.modul[n], w = el('div');
-  if (!t) { w.append(el('section', 'panel', el('p', 'empty', 'Belum ada data untuk acara ini.'))); return w; }
-  const K = parseKomp(t, /^(pretest|tugas modul|asistensi|laporan sementara)/, /^(nilai akhir (quiz|tugas)|catatan)/), me = own(t);
-  const q = K.extra['nilai akhir quiz'], g = K.extra['nilai akhir tugas'], c = K.extra['catatan'];
-  const modul = ACARA[a].length > 1 ? 'Modul ' + ACARA[a].join(' & ') : 'Modul ' + n;
-  w.append(heroBand('Acara ' + a + ' · ' + modul, JUDUL_ACARA[a], [q != null ? ['Nilai kuis', num(me.v[q])] : null, g != null ? ['Nilai tugas', num(me.v[g])] : null]));
-  const kuis = K.mains.filter(m => /^(pretest|tugas modul)/.test(base(m.label))), tugas = K.mains.filter(m => /^(asistensi|laporan sementara)/.test(base(m.label)));
-  const p = el('section', 'panel dua');
-  if (kuis.length) p.append(seksi('Kuis', kuis, q != null ? num(me.v[q]) : NaN, me));
-  if (tugas.length) p.append(seksi('Tugas', tugas, g != null ? num(me.v[g]) : NaN, me));
-  if (c != null && me.v[c]) p.append(el('p', 'cat full', 'Catatan asisten: ' + me.v[c]));
-  const cols = K.mains.map(m => [m.label, m.i]);
-  if (q != null) cols.push(['Kuis', q]); if (g != null) cols.push(['Tugas', g]);
-  const gt = grupTabel(t, cols);
-  if (gt) p.append(el('div', 'sek full', gt));
-  w.append(p);
-  return w;
-}
-
-// ---------- ETS & EAS ----------
-function responsiView() {
-  const t = D.tabs.responsi, w = el('div');
-  if (!t) { w.append(el('section', 'panel', el('p', 'empty', 'Data responsi belum tersedia.'))); return w; }
-  const K = parseKomp(t, /^(responsi tulis|presentasi)/, /^catatan/), me = own(t);
-  w.append(heroBand('Responsi', 'ETS & EAS', K.mains.map(m => [m.label.replace(/\s*\(.*\)/, '') + ' (' + (m.label.match(/\((.*)\)/) || ['', ''])[1] + ')', num(me.v[m.i])])));
-  const p = el('section', 'panel dua');
-  K.mains.forEach(m => p.append(el('section', 'sek',
-    el('div', 'sh', el('h3', '', m.label.match(/\((.*)\)/) ? m.label.match(/\((.*)\)/)[1] : m.label)),
-    el('div', 'th', el('span', '', 'Komponen'), el('span', 'n', 'Bobot'), el('span', 'n', 'Nilai'), el('span')), komp(m, me))));
-  const ci = K.extra['catatan']; if (ci != null && me.v[ci]) p.append(el('p', 'cat full', 'Catatan asisten: ' + me.v[ci]));
-  w.append(p);
-  return w;
-}
-
-// ---------- project based ----------
-function projectView() {
-  const t = D.tabs.project, w = el('div');
-  if (!t) { w.append(el('section', 'panel', el('p', 'empty', 'Data project based belum tersedia.'))); return w; }
-  const me = own(t), idx = re => t.headers.findIndex(h => re.test(base(h))), val = i => i < 0 ? NaN : num(me.v[i]);
-  const iPB = idx(/^nilai akhir project based/), iTB = idx(/^nilai akhir tugas besar/), iLR = idx(/^nilai akhir laporan resmi/);
-  w.append(heroBand('Project Based', 'Tugas Besar & Laporan Resmi', [['Nilai akhir project based', val(iPB)], ['Tugas besar', val(iTB)], ['Laporan resmi', val(iLR)]]));
-  const p = el('section', 'panel tw2 dua');
-  const items = [];
-  t.headers.forEach((h, i) => {
-    if (!/^(use ?case|dfd|erd|flowchart|dbms|pengujian|ux|website|ux website)$/.test(base(h))) return;
-    items.push(el('div', 'komp', el('div', 'kr', el('b', '', judul(h)), el('span', 'n big', fmt(val(i))), el('span'))));
-  });
-  p.append(el('section', 'sek', el('div', 'sh', el('h3', '', 'Tugas Besar'), el('div', 'tot', el('small', '', 'Nilai akhir · bobot ' + fmt(bobot(t.headers[iTB] || '')) + '%'), el('b', '', fmt(val(iTB))))),
-    el('div', 'th', el('span', '', 'Komponen'), el('span', 'n', 'Nilai'), el('span')), items));
-  const iRaw = idx(/^laporan resmi$/), subs = [];
-  t.headers.forEach((h, i) => { if (/^(format & kerapian|kualitas pembahasan|tata tulis)/.test(base(h))) subs.push({ label: judul(h), w: bobot(h), i }); });
-  p.append(el('section', 'sek', el('div', 'sh', el('h3', '', 'Laporan Resmi'), el('div', 'tot', el('small', '', 'Nilai akhir · bobot ' + fmt(bobot(t.headers[iLR] || '')) + '%'), el('b', '', fmt(val(iLR))))),
-    el('div', 'th', el('span', '', 'Komponen'), el('span', 'n', 'Nilai'), el('span')),
-    komp({ label: 'Laporan resmi', w: NaN, i: iRaw >= 0 ? iRaw : iLR, subs }, me, 0, true)));
-  w.append(p);
-  return w;
-}
-
-// ---------- rekap nilai ----------
-function rekapView() {
-  const t = D.tabs.rekapModul, w = el('div');
-  if (!t) { w.append(el('section', 'panel', el('p', 'empty', 'Data rekap belum tersedia.'))); return w; }
-  const me = own(t), G = { kuis: {}, tugas: {} }, tot = {}; let g = '';
-  t.headers.forEach((h, i) => {
-    const b = base(h);
-    if (/^nilai keseluruhan kuis/.test(b)) { g = 'kuis'; tot.kuis = i; }
-    else if (/^nilai keseluruhan tugas/.test(b)) { g = 'tugas'; tot.tugas = i; }
-    else { const m = b.match(/^modul\s*(\d+)/); if (m && g) G[g][+m[1]] = i; }
-  });
-  w.append(heroBand('Rekap', 'Rekap Nilai', [tot.kuis != null ? ['Keseluruhan kuis', num(me.v[tot.kuis])] : null, tot.tugas != null ? ['Keseluruhan tugas', num(me.v[tot.tugas])] : null]));
-  const list = el('div', 'rkg'), ctl = el('div', 'ctl'), seg = el('div', 'seg');
-  [['kuis', 'Kuis'], ['tugas', 'Tugas']].forEach(o => {
-    const b = el('button', '', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', rm.m === o[0]);
-    b.onclick = () => { rm.m = o[0]; [...seg.children].forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
-    seg.append(b);
-  });
-  const sel = el('select', 'sel'); sel.setAttribute('aria-label', 'Urutan');
-  [['urut', 'Urut acara'], ['baik', 'Nilai tertinggi'], ['buruk', 'Nilai terendah']].forEach(o => sel.append(new Option(o[1], o[0], false, rm.s === o[0])));
-  sel.onchange = () => { rm.s = sel.value; draw(); };
-  ctl.append(seg, sel);
-  function draw() {
-    const items = Object.keys(JUDUL_ACARA).map(a => {
-      let v = NaN;
-      ACARA[a].forEach(x => { if (isNaN(v) && G[rm.m][x] != null) { const y = num(me.v[G[rm.m][x]]); if (!isNaN(y)) v = y; } });
-      return { a: +a, v };
+  if (Object.keys(TAB_MODUL).length) {
+    Object.keys(TAB_MODUL).forEach(n => {
+      const d = urut.filter(x => x.name === TAB_MODUL[n])[0];
+      if (d) tabs.modul[n] = d;
     });
-    if (rm.s === 'urut') items.sort((x, y) => x.a - y.a);
-    else if (rm.s === 'baik') items.sort((x, y) => (isNaN(y.v) ? -1 : y.v) - (isNaN(x.v) ? -1 : x.v));
-    else items.sort((x, y) => (isNaN(x.v) ? 1e9 : x.v) - (isNaN(y.v) ? 1e9 : y.v));
-    list.replaceChildren(...items.map((x, i) => el('div', 'rk', el('span', 'no', rm.s === 'urut' ? x.a : i + 1),
-      el('div', '', el('b', '', 'Acara ' + x.a), el('small', '', JUDUL_ACARA[x.a])), el('span', 'big', fmt(x.v)))));
+  } else {
+    urut.forEach((d, i) => { tabs.modul[i + 1] = d; });
   }
-  draw();
-  w.append(el('section', 'panel', el('div', 'ph', el('h3', '', 'Nilai per Acara'), ctl), list));
-  return w;
+  if (!kelompok) kelompok = hasil.map(r => r.kelompok).filter(Boolean)[0] || '';
+  return { tabs: tabs, asisten: asisten, kelompok: kelompok, info: info };
 }
 
-// =================== MODE ASISTEN ===================
-let timer = null;
-const KODE_NIM = {
-  '122230048': ['SY', '#1e00ff'], '122230058': ['IN', '#041d56'], '122230074': ['YS', '#6c3303'], '122230090': ['KY', '#2fd0da'],
-  '122230093': ['YA', '#ffd966'], '122230096': ['AN', '#c40160'], '122230100': ['AH', '#38761d'], '122230158': ['TZ', '#dd9b9b'],
-  '122230195': ['AV', '#c8d9e6'], '122230232': ['AB', '#c7b7f7']
-};
-const TAB_JUDUL = { akhir: 'Ranking Nilai Akhir', acara: 'Nilai per Acara', responsi: 'ETS & EAS', project: 'Project Based', rekap: 'Rekap Nilai' };
-const ST_OPSI = [['', 'Semua status'], ['aktif', 'Aktif (tanpa gugur)'], ['GUGUR', 'Gugur'], ['MAGANG', 'Magang']];
-
-// ---------- statistik & util ----------
-const ok = x => typeof x === 'number' && !isNaN(x);
-const arr = a => a.filter(ok);
-const mean = a => { a = arr(a); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN; };
-const minv = a => { a = arr(a); return a.length ? Math.min(...a) : NaN; };
-const maxv = a => { a = arr(a); return a.length ? Math.max(...a) : NaN; };
-const grp = (S, f) => { const m = {}; S.forEach(s => { (m[f(s)] = m[f(s)] || []).push(s); }); return m; };
-const nAc = (s, a) => { const v = s.ac[a]; if (!v) return NaN; const k = v.k, t = v.t; return ok(k) && ok(t) ? (k * 10 + t * 20) / 30 : (ok(k) ? k : t); };
-const kon = (raw, w) => { if (!ok(raw) || !ok(w)) return NaN; return (raw > 5 ? raw : raw / 5 * 100) * w / 100; };
-const kn = k => parseInt(k) || 999;
-const stOk = (s, st) => !st || (st === 'aktif' ? s.st !== 'GUGUR' : s.st === st);
-const cocokQ = (s, q) => !q || s.nama.toLowerCase().includes(q.trim().toLowerCase()) || (s.nim || '').includes(q.trim());
-const resetF = tab => ({ mode: 'ind', q: '', kel: '', st: '', urut: tab === 'akhir' ? 'tinggi' : 'kel', acara: 1, metric: 'kuis', open: {} });
-const bacaT = () => { try { return JSON.parse(sessionStorage.getItem('apsi_t')); } catch (e) { return null; } };
-function assignRank(S, key) {   // peringkat kompetisi; praktikan gugur tidak diperingkat
-  const a = S.filter(s => s.st !== 'GUGUR' && ok(s.akhir)).sort((x, y) => y.akhir - x.akhir);
-  a.forEach(s => { s[key] = 1 + a.findIndex(x => x.akhir === s.akhir); });
-  S.filter(s => s.st === 'GUGUR' || !ok(s.akhir)).forEach(s => { s[key] = NaN; });
-}
-function statPlug(S) {
-  const ak = S.filter(s => s.st !== 'GUGUR').map(s => s.akhir);
-  return { total: S.length, L: S.filter(s => s.jk === 'L').length, P: S.filter(s => s.jk === 'P').length, gugur: S.filter(s => s.st === 'GUGUR').length,
-    magang: S.filter(s => s.st === 'MAGANG').length, kel: new Set(S.map(s => s.kel)).size, rata: mean(ak), max: maxv(ak), min: minv(ak) };
-}
-const pjNama = o => [1, 2].map(n => o.asisten[n] ? o.asisten[n].nama.split(' ')[0] : '').filter(Boolean).join(' & ') || '–';
-
-// ---------- olah data satu plug ----------
-function derive(plug, d) {
-  const T = d.tabs, o = { plug, asisten: d.asisten || {}, tabs: T, S: [], by: {} };
-  const ix = (t, key) => t.headers.findIndex(h => base(h) === key);
-  if (T.rekap) {
-    const t = T.rekap, I = {};
-    ['ets', 'eas', 'quiz', 'tugas', 'project based', 'poin tambahan', 'nilai awal', 'nilai akhir', 'hakikat'].forEach(k => { I[k] = ix(t, k); });
-    const g = (r, k) => I[k] < 0 ? NaN : num(r.v[I[k]]);
-    t.rows.forEach(r => {
-      const s = { plug, nim: r.nim, nama: r.nama, kel: r.kel || '-', jk: (r.jk || '').charAt(0).toUpperCase(), st: r.st || '',
-        ets: g(r, 'ets'), eas: g(r, 'eas'), quiz: g(r, 'quiz'), tugas: g(r, 'tugas'), pb: g(r, 'project based'), poin: g(r, 'poin tambahan'), awal: g(r, 'nilai awal'), akhir: g(r, 'nilai akhir'), ac: {} };
-      o.S.push(s); o.by[r.nim] = s;
-    });
-  }
-  const m = T.rekapModul;
-  if (m) {
-    const G = { kuis: {}, tugas: {} }; let gg = '';
-    m.headers.forEach((h, i) => {
-      const b = base(h);
-      if (/^nilai keseluruhan kuis/.test(b)) gg = 'kuis';
-      else if (/^nilai keseluruhan tugas/.test(b)) gg = 'tugas';
-      else { const x = b.match(/^modul\s*(\d+)/); if (x && gg) G[gg][+x[1]] = i; }
-    });
-    m.rows.forEach(r => {
-      const s = o.by[r.nim]; if (!s) return;
-      for (let a = 1; a <= 9; a++) {
-        const pick = w => { for (const n of ACARA[a]) { if (G[w][n] != null) { const y = num(r.v[G[w][n]]); if (ok(y)) return y; } } return NaN; };
-        s.ac[a] = { k: pick('kuis'), t: pick('tugas') };
+// Cari "PJ 1 <nama> (<nim>)" dan "PJ 2 ..." di bagian atas tab data praktikan
+function cariAsisten_(v, hRow) {
+  const res = {};
+  for (let i = 0; i < hRow; i++) {
+    for (let c = 0; c < v[i].length; c++) {
+      const m = String(v[i][c]).trim().match(/^PJ\s*([12])\b\s*[:\-]?\s*(.*)$/i);
+      if (!m) continue;
+      let teks = m[2].trim();
+      if (!teks) {
+        for (let k = c + 1; k < v[i].length; k++) {
+          if (String(v[i][k]).trim()) { teks = String(v[i][k]).trim(); c = k; break; }
+        }
       }
+      let nim = '';
+      const mn = teks.match(/(\d{6,})/);
+      if (mn) nim = mn[1];
+      else {
+        for (let k = c + 1; k < v[i].length; k++) {
+          const x = String(v[i][k]).trim().match(/^\(?(\d{6,})\)?$/);
+          if (x) { nim = x[1]; break; }
+        }
+      }
+      const nama = teks.replace(/\(?\s*\d{6,}\s*\)?/, '').trim();
+      if (nama) res[m[1]] = { nama: nama, nim: nim };
+    }
+  }
+  return res;
+}
+
+// Baca satu tab: cari baris header ("NIM"), lalu ambil baris praktikan + teman sekelompok
+function parseSheet_(sh, nim, listAll) {
+  const v = ambilNilai_(sh);
+  if (!v || !v.length) return null;
+
+  let hRow = -1, nimCol = -1, namaCol = -1;
+  for (let i = 0; i < Math.min(40, v.length) && hRow < 0; i++) {
+    for (let c = 0; c < v[i].length; c++) {
+      if (norm_(v[i][c]) === 'nim') { hRow = i; nimCol = c; break; }
+    }
+  }
+  if (hRow < 0) return null;
+  for (let c = 0; c < v[hRow].length; c++) if (norm_(v[hRow][c]) === 'nama') { namaCol = c; break; }
+  if (namaCol < 0) namaCol = nimCol + 1;
+
+  // NIM yang tampil seperti 1.2224E+08 (kolom sempit) -> ambil nilai aslinya
+  if (v.some(r => /^\d+([.,]\d+)?e\+?\d+$/i.test(String(r[nimCol]).trim()))) {
+    const raw = sh.getRange(1, nimCol + 1, v.length, 1).getValues();
+    for (let j = 0; j < v.length; j++) if (typeof raw[j][0] === 'number') v[j][nimCol] = String(Math.round(raw[j][0]));
+  }
+
+  const isNim = x => /^\d{6,}$/.test(String(x).trim());
+  let dataStart = -1;
+  const nimCol0 = nimCol;
+  for (let j = hRow + 1; j < v.length && dataStart < 0; j++) {
+    // kolom NIM bisa bergeser 1-2 kolom karena merged cell pada judul
+    for (const c of [nimCol0, nimCol0 + 1, nimCol0 - 1, nimCol0 + 2]) {
+      // hanya boleh bergeser ke kolom yang judulnya kosong (bagian dari judul NIM yang digabung)
+      if (c >= 0 && c < v[j].length && (c === nimCol0 || !String(v[hRow][c] || '').trim()) && isNim(v[j][c])) { dataStart = j; nimCol = c; break; }
+    }
+  }
+  if (dataStart < 0) return null;
+  if (nimCol !== nimCol0 && (namaCol === nimCol || !String(v[dataStart][namaCol]).trim() || isNim(v[dataStart][namaCol]))) namaCol += nimCol - nimCol0;
+
+  // blok header bisa lebih dari 1 baris
+  let top = hRow;
+  if (dataStart - 1 === hRow && hRow > 0) {
+    const above = v[hRow - 1];
+    const isi = above.slice(namaCol + 1).filter(x => String(x).trim() !== '').length;
+    if (isi >= 2 && !String(above[nimCol]).trim() && !String(above[namaCol]).trim()) top = hRow - 1;
+  }
+  const ncols = v[hRow].length;
+  const header = [];
+  for (let c = 0; c < ncols; c++) {
+    let t = '';
+    for (let r = dataStart - 1; r >= top; r--) { const x = clean_(v[r][c]); if (x) { t = x; break; } }
+    header.push(t);
+  }
+
+  const skip = ['no', 'nim', 'nama', 'kelompok', 'jenis kelamin'];
+  let kelCol = -1;
+  const keep = [];
+  for (let c = 0; c < ncols; c++) {
+    const h = norm_(header[c]);
+    if (h === 'kelompok') kelCol = c;
+    if (header[c] && skip.indexOf(h) < 0) keep.push(c);
+  }
+
+  const col = k => header.findIndex(h => norm_(h) === k);
+  const jkCol = col('jenis kelamin'), naCol = col('nilai akhir'), hkCol = col('hakikat');
+  const rows = [];
+  let curKel = '', myKel = null, myName = '';
+  for (let j = dataStart; j < v.length; j++) {
+    if (kelCol >= 0) {
+      const k = String(v[j][kelCol]).trim();
+      if (k && k.length <= 3) curKel = k;
+    }
+    if (!isNim(v[j][nimCol])) continue;
+    const rowNim = String(v[j][nimCol]).trim();
+    const item = {
+      kel: curKel, nim: rowNim,
+      nama: String(v[j][namaCol]).trim(),
+      v: keep.map(c => String(v[j][c]).trim().slice(0, 200)),
+      jk: jkCol >= 0 ? String(v[j][jkCol]).trim().toUpperCase() : '',
+      na: naCol >= 0 ? String(v[j][naCol]).trim() : '',
+      hk: hkCol >= 0 ? String(v[j][hkCol]).trim() : '',
+      st: stat_(v[j])
+    };
+    rows.push(item);
+    if (rowNim === nim) { myKel = curKel; myName = item.nama; }
+  }
+  if (myKel === null && !listAll) return null;
+
+  // Tab project: nilai biasanya merged cell per kelompok -> isi sel kosong dengan nilai di atasnya (kelompok sama)
+  const hj = norm_(header.join(' '));
+  if (hj.indexOf('laporan resmi') >= 0 && hj.indexOf('tugas besar') >= 0) {
+    let last = {}, prev = null;
+    rows.forEach(r => {
+      if (r.kel !== prev) { last = {}; prev = r.kel; }
+      r.v = r.v.map((x, k) => (x !== '' ? (last[k] = x) : (last[k] || '')));
     });
   }
-  assignRank(o.S, 'rank');
-  const akt = o.S.filter(s => s.st !== 'GUGUR'), ak = {};
-  for (let a = 1; a <= 9; a++) ak[a] = akt.length > 0 && akt.filter(s => nAc(s, a) > 0).length / akt.length >= .5;   // acara dianggap sudah berjalan
-  o.aktif = ak;
-  return o;
-}
-function acaraLab(list) {
-  const out = [];
-  for (let a = 1; a <= 9; a++) {
-    const xs = list.filter(o => o.aktif[a]).map(o => { const S = o.S.filter(s => s.st !== 'GUGUR'); return { k: mean(S.map(s => s.ac[a] ? s.ac[a].k : NaN)), t: mean(S.map(s => s.ac[a] ? s.ac[a].t : NaN)), n: mean(S.map(s => nAc(s, a))), nol: S.filter(s => !(nAc(s, a) > 0)).length }; });
-    if (xs.length) out.push({ a, k: mean(xs.map(x => x.k)), t: mean(xs.map(x => x.t)), n: mean(xs.map(x => x.n)), nol: xs.reduce((s, x) => s + x.nol, 0) });
+
+  // Tab rekap: info plug + peringkat seluruh praktikan
+  let plugInfo = null;
+  if (naCol >= 0 && hkCol >= 0) {
+    const n = x => { const f = parseFloat(String(x).replace(',', '.')); return isNaN(f) ? -1 : f; };
+    const urut = rows.slice().sort((a, b) => n(b.na) - n(a.na));
+    const kels = {};
+    rows.forEach(r => { if (r.kel) kels[r.kel] = 1; });
+    plugInfo = {
+      laki: rows.filter(r => r.jk.charAt(0) === 'L').length,
+      perempuan: rows.filter(r => r.jk.charAt(0) === 'P').length,
+      kelompok: Object.keys(kels).length,
+      ranking: urut.map(r => ({
+        r: 1 + urut.findIndex(x => n(x.na) === n(r.na)),
+        nama: r.nama, na: r.na, hk: r.hk, me: r.nim === nim
+      }))
+    };
   }
-  return out;
-}
 
-// ---------- komponen kecil ----------
-const tagSt = s => s.st ? el('span', 'xtag ' + s.st.toLowerCase(), s.st) : null;
-const stripe = items => el('div', 'xs', items.map(x => el('div', '', el('small', '', x[0]), el('b', '', x[1]))));
-function seg(opts, cur, cb) {
-  const s = el('div', 'seg');
-  opts.forEach(o => { const b = el('button', '', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', cur === o[0]); b.onclick = () => { [...s.children].forEach(x => x.setAttribute('aria-pressed', x === b)); cb(o[0]); }; s.append(b); });
-  return s;
-}
-function sel(opts, cur, cb, lab) { const s = el('select', 'sel'); s.setAttribute('aria-label', lab); opts.forEach(o => s.append(new Option(o[1], o[0], false, String(cur) === String(o[0])))); s.onchange = () => cb(s.value); return s; }
-function cari(val, cb) { const q = el('input', 'xq'); q.type = 'search'; q.placeholder = 'Cari nama / NIM'; q.value = val; q.setAttribute('aria-label', 'Cari nama atau NIM'); q.oninput = () => cb(q.value); return q; }
-const btnNama = s => { const b = el('button', 'lnk', s.nama); b.onclick = () => lihat(s.nim, s.plug); return b; };
-function bukaPlug(p) { AS.v = 'plug'; AS.plug = p; AS.tab = 'akhir'; AS.f = resetF('akhir'); renderAs(); }
-
-// ---------- dashboard ----------
-function panelPlug() {
-  const th = el('tr', '', ['Plug', 'Asisten (PJ)', 'Total', 'L', 'P', 'Gugur', 'Magang', 'Rata-rata nilai akhir', 'Tertinggi', 'Terendah'].map((h, i) => el('th', i < 2 ? 'l' : '', h)));
-  const tb = AS.plugs.map(p => {
-    const o = AS.P[p], b = el('button', 'lnk', 'Plug ' + p); b.onclick = () => bukaPlug(p);
-    if (!o) return el('tr', '', el('td', 'l', b), el('td', 'l mute', AS.err[p] ? 'Gagal dimuat: ' + AS.err[p] : 'Memuat…'), el('td', '', ''), el('td'), el('td'), el('td'), el('td'), el('td'), el('td'), el('td'));
-    const x = statPlug(o.S);
-    return el('tr', '', el('td', 'l', b), el('td', 'l', [1, 2].map(n => o.asisten[n] ? el('div', '', o.asisten[n].nama) : null)), el('td', '', x.total), el('td', '', x.L), el('td', '', x.P), el('td', '', x.gugur), el('td', '', x.magang), el('td', 'b', fmt(x.rata)), el('td', '', fmt(x.max)), el('td', '', fmt(x.min)));
-  });
-  return el('section', 'panel', el('div', 'ph', el('h3', '', 'Perbandingan Plug'), el('small', '', 'Klik nama plug untuk detail · rata-rata = rata-rata nilai akhir praktikan aktif (tanpa gugur)')), el('div', 'sc', el('table', 'dt', el('thead', '', th), el('tbody', '', tb))));
-}
-function panelRankLab(all) {
-  assignRank(all, 'rl');
-  const f = AS.fl, box = el('div', 'xscr');
-  const draw = () => {
-    const rows = all.filter(s => (!f.plug || s.plug === f.plug) && cocokQ(s, f.q) && stOk(s, f.st))
-      .sort((a, b) => (a.st === 'GUGUR') - (b.st === 'GUGUR') || (ok(a.rl) ? a.rl : 1e9) - (ok(b.rl) ? b.rl : 1e9) || a.nama.localeCompare(b.nama));
-    const th = el('tr', '', ['#', 'Nama', 'Plug', 'Kel', 'Nilai akhir'].map((h, i) => el('th', i === 1 ? 'l' : '', h)));
-    const tb = rows.map(s => el('tr', '', el('td', '', ok(s.rl) ? s.rl : '–'), el('td', 'l', btnNama(s), tagSt(s)), el('td', '', s.plug), el('td', '', s.kel), el('td', 'b', fmt(s.akhir))));
-    box.replaceChildren(el('table', 'dt', el('thead', '', th), el('tbody', '', tb)));
-    cnt.textContent = rows.length + ' dari ' + all.length + ' praktikan';
-  };
-  const cnt = el('small', 'mute');
-  const bar = el('div', 'tool', cari(f.q, v => { f.q = v; draw(); }), sel([['', 'Semua plug'], ...AS.plugs.map(p => [p, 'Plug ' + p])], f.plug, v => { f.plug = v; draw(); }, 'Plug'), sel(ST_OPSI, f.st, v => { f.st = v; draw(); }, 'Status'), cnt);
-  draw();
-  return el('div', 'fillh', el('section', 'panel', el('div', 'ph', el('h3', '', 'Ranking Seluruh Praktikan'), el('small', '', 'Berdasarkan nilai akhir · klik nama untuk melihat nilai')), bar, box));
-}
-function panelAcaraLab(list) {
-  const AL = acaraLab(list), p = el('section', 'panel', el('div', 'ph', el('h3', '', 'Rata-rata per Acara'), el('small', '', 'Acara yang sudah bernilai · praktikan gugur tidak dihitung')));
-  if (!AL.length) { p.append(el('p', 'empty', 'Belum ada acara yang bernilai.')); return p; }
-  const th = el('tr', '', ['Acara', 'Topik', 'Kuis', 'Tugas', 'Nilai acara', 'Tanpa nilai'].map((h, i) => el('th', i < 2 ? 'l' : '', h)));
-  const tb = AL.map(x => el('tr', '', el('td', 'l', 'Acara ' + x.a), el('td', 'l', JUDUL_ACARA[x.a]), el('td', '', fmt(x.k)), el('td', '', fmt(x.t)), el('td', 'b', fmt(x.n)), el('td', '', x.nol)));
-  p.append(el('div', 'sc', el('table', 'dt', el('thead', '', th), el('tbody', '', tb))));
-  return p;
-}
-function panelStatus(all, st, jd) {
-  const it = all.filter(s => s.st === st).sort((a, b) => a.plug.localeCompare(b.plug) || kn(a.kel) - kn(b.kel) || a.nama.localeCompare(b.nama));
-  const p = el('section', 'panel', el('div', 'ph', el('h3', '', jd + ' (' + it.length + ' orang)')));
-  if (!it.length) { p.append(el('p', 'empty', 'Tidak ada.')); return p; }
-  p.append(el('div', 'xscr2', it.map(s => el('div', 'xli', btnNama(s), el('small', '', 'Plug ' + s.plug + ' · Kelompok ' + s.kel)))));
-  return p;
-}
-function dashView() {
-  const list = Object.values(AS.P).filter(o => o.S.length), all = list.flatMap(o => o.S), x = statPlug(all), w = el('div');
-  w.append(stripe([['Plug termuat', Object.keys(AS.P).length + ' / ' + AS.plugs.length], ['Total praktikan', x.total], ['Laki-laki', x.L], ['Perempuan', x.P], ['Gugur', x.gugur], ['Magang', x.magang], ['Rata-rata nilai akhir', fmt(x.rata)], ['Tertinggi', fmt(x.max)], ['Terendah', fmt(x.min)]]));
-  if (!list.length) { w.append(el('section', 'panel', el('p', 'empty', AS.mem ? 'Memuat data plug…' : 'Belum ada data plug yang bisa dimuat. ' + (Object.values(AS.err)[0] || '')))); return w; }
-  w.append(el('div', 'xgrid', panelPlug(), panelRankLab(all)), el('div', 'xrow3', panelAcaraLab(list), panelStatus(all, 'GUGUR', 'Gugur'), panelStatus(all, 'MAGANG', 'Magang')));
-  return w;
-}
-
-// ---------- data praktikan & data asisten ----------
-function prakView() {
-  const all = Object.values(AS.P).flatMap(o => o.S), f = AS.fp, box = el('div'), cnt = el('small', 'mute');
-  const draw = () => {
-    const rows = all.filter(s => (!f.plug || s.plug === f.plug) && cocokQ(s, f.q) && stOk(s, f.st)).sort((a, b) => a.plug.localeCompare(b.plug) || kn(a.kel) - kn(b.kel) || a.nama.localeCompare(b.nama));
-    cnt.textContent = rows.length + ' dari ' + all.length + ' praktikan';
-    box.replaceChildren(el('div', 'xlist', rows.map(s => el('div', 'xrow', el('div', '', btnNama(s), tagSt(s), el('small', '', 'NIM ' + s.nim)), el('div', 'xr2', 'Plug ' + s.plug, el('small', '', 'Kelompok ' + s.kel))))));
-  };
-  const bar = el('div', 'tool', cari(f.q, v => { f.q = v; draw(); }), sel([['', 'Semua plug'], ...AS.plugs.map(p => [p, 'Plug ' + p])], f.plug, v => { f.plug = v; draw(); }, 'Plug'), sel(ST_OPSI, f.st, v => { f.st = v; draw(); }, 'Status'), cnt);
-  draw();
-  return el('section', 'panel', el('div', 'ph', el('h3', '', 'Data Praktikan'), el('small', '', 'Nama, NIM, plug, dan kelompok · klik nama untuk melihat nilai')), bar, box);
-}
-function aslabView() {
-  const map = {}, byName = {};
-  (AS.daftar || []).forEach(a => { map[a.nim] = { nama: a.nama, nim: a.nim, plugs: [] }; byName[a.nama.toLowerCase().split(' ').slice(0, 2).join(' ')] = a.nim; });
-  Object.values(AS.P).forEach(o => [1, 2].forEach(n => {
-    const a = o.asisten[n]; if (!a) return;
-    const key = map[a.nim] ? a.nim : byName[a.nama.toLowerCase().split(' ').slice(0, 2).join(' ')] || a.nim || a.nama;
-    if (!map[key]) map[key] = { nama: a.nama, nim: a.nim || '', plugs: [] };
-    map[key].plugs.push({ plug: o.plug, pj: n });
-  }));
-  const rows = Object.values(map).sort((a, b) => a.nama.localeCompare(b.nama));
-  const th = el('tr', '', ['Asisten', 'NIM', 'Jumlah plug', 'Menjadi PJ di'].map((h, i) => el('th', i === 0 || i === 3 ? 'l' : '', h)));
-  const tb = rows.map(a => {
-    a.plugs.sort((x, y) => x.plug.localeCompare(y.plug));
-    return el('tr', '', el('td', 'l', el('div', 'xas', foto({ nama: a.nama, nim: a.nim }), el('b', '', a.nama))), el('td', '', a.nim || '–'), el('td', '', a.plugs.length),
-      el('td', 'l', a.plugs.length ? a.plugs.map(x => { const b = el('button', 'xchip', 'Plug ' + x.plug + ' · PJ ' + x.pj); b.onclick = () => bukaPlug(x.plug); return b; }) : el('span', 'mute', AS.mem ? 'Memuat…' : 'Belum menjadi PJ')));
-  });
-  return el('section', 'panel', el('div', 'ph', el('h3', '', 'Data Asisten'), el('small', '', 'PJ 1 membimbing kelompok 1–3, PJ 2 membimbing kelompok 4 ke atas · klik plug untuk membukanya')), el('div', 'sc', el('table', 'dt', el('thead', '', th), el('tbody', '', tb))));
-}
-
-// ---------- data tabel per tab (sub komponen bisa dibuka) ----------
-function subsOf(m, t) { return m.subs.filter(s => t.rows.some(r => r.v[s.i] !== '')).map(s => ({ k: 'u' + s.i, h: s.label, w: s.w, i: s.i })); }
-function susunData(o, t, cols, extra) {
-  return t.rows.map(r => {
-    const v = {};
-    cols.forEach(c => { if (c.i != null) v[c.k] = num(r.v[c.i]); (c.subs || []).forEach(s => { v[s.k] = kon(num(r.v[s.i]), s.w); }); });
-    if (extra) extra(v);
-    return { nama: r.nama, nim: r.nim, kel: r.kel || '-', st: (o.by[r.nim] || {}).st || '', plug: o.plug, v, tx: {} };
-  });
-}
-function dataAkhir(o) {
-  const cols = [{ k: 'rank', h: '#', txt: true }, ...[['ets', 'ETS'], ['eas', 'EAS'], ['quiz', 'Quiz'], ['tugas', 'Tugas'], ['pb', 'Project Based'], ['poin', 'Poin +'], ['akhir', 'Nilai Akhir']].map(x => ({ k: x[0], h: x[1] }))];
-  return { cols, main: 'akhir', rows: o.S.map(s => ({ nama: s.nama, nim: s.nim, kel: s.kel, st: s.st, plug: o.plug, v: { ets: s.ets, eas: s.eas, quiz: s.quiz, tugas: s.tugas, pb: s.pb, poin: s.poin, akhir: s.akhir }, tx: { rank: ok(s.rank) ? s.rank : '–' } })) };
-}
-function dataAcara(o, a) {
-  let best = null, sk = -1;
-  ACARA[a].forEach(n => { const t = o.tabs.modul[n]; if (!t) return; const s = t.rows.reduce((c, r) => c + r.v.filter(x => x !== '').length, 0); if (s > sk) { sk = s; best = n; } });
-  const t = best && o.tabs.modul[best]; if (!t) return null;
-  const K = parseKomp(t, /^(pretest|tugas modul|asistensi|laporan sementara)/, /^(nilai akhir (quiz|tugas)|catatan)/);
-  const cols = K.mains.map(m => ({ k: 'm' + m.i, h: m.label, i: m.i, subs: subsOf(m, t) })), q = K.extra['nilai akhir quiz'], g = K.extra['nilai akhir tugas'];
-  if (q != null) cols.push({ k: 'kuis', h: 'Kuis', i: q });
-  if (g != null) cols.push({ k: 'tugas', h: 'Tugas', i: g });
-  cols.push({ k: 'nilai', h: 'Nilai acara' });
-  const rows = susunData(o, t, cols, v => { const k = v.kuis, tg = v.tugas; v.nilai = ok(k) && ok(tg) ? (k * 10 + tg * 20) / 30 : (ok(k) ? k : tg); });
-  return { cols, rows, main: 'nilai', info: 'Acara ' + a + ' · ' + JUDUL_ACARA[a] + ' (data Modul ' + best + ')' };
-}
-function dataResponsi(o) {
-  const t = o.tabs.responsi; if (!t) return null;
-  const K = parseKomp(t, /^(responsi tulis|presentasi)/, /^catatan/), cols = K.mains.map(m => ({ k: 'm' + m.i, h: m.label, i: m.i, subs: subsOf(m, t) }));
-  cols.push({ k: 'nilai', h: 'Rata-rata ETS & EAS' });
-  return { cols, main: 'nilai', rows: susunData(o, t, cols, v => { v.nilai = mean(K.mains.map(m => v['m' + m.i])); }) };
-}
-function dataProject(o) {
-  const t = o.tabs.project; if (!t) return null;
-  const cols = [], items = /^(use ?case|dfd|erd|flowchart|dbms|pengujian|ux|website|ux website)$/, ix = re => t.headers.findIndex(x => re.test(base(x)));
-  t.headers.forEach((h, i) => { if (items.test(base(h))) cols.push({ k: 'i' + i, h: judul(h), i }); });
-  const subs = []; t.headers.forEach((h, i) => { if (/^(format & kerapian|kualitas pembahasan|tata tulis)/.test(base(h)) && t.rows.some(r => r.v[i] !== '')) subs.push({ k: 'u' + i, h: judul(h), w: bobot(h), i }); });
-  const iTB = ix(/^nilai akhir tugas besar/), iLR = ix(/^nilai akhir laporan resmi/), iRaw = ix(/^laporan resmi$/), iPB = ix(/^nilai akhir project based/);
-  if (iTB >= 0) cols.push({ k: 'tb', h: 'Tugas Besar', i: iTB });
-  if (iLR >= 0 || iRaw >= 0) cols.push({ k: 'lr', h: 'Laporan Resmi', i: iRaw >= 0 ? iRaw : iLR, subs });
-  if (iPB >= 0) cols.push({ k: 'pb', h: 'Project Based', i: iPB });
-  return { cols, main: 'pb', rows: susunData(o, t, cols) };
-}
-function dataRekap(o, metric) {
-  const t = o.tabs.rekapModul; if (!t) return null;
-  const G = { kuis: {}, tugas: {} }, tot = {}; let g = '';
-  t.headers.forEach((h, i) => {
-    const b = base(h);
-    if (/^nilai keseluruhan kuis/.test(b)) { g = 'kuis'; tot.kuis = i; }
-    else if (/^nilai keseluruhan tugas/.test(b)) { g = 'tugas'; tot.tugas = i; }
-    else { const x = b.match(/^modul\s*(\d+)/); if (x && g) G[g][+x[1]] = i; }
-  });
-  const cols = [];
-  for (let a = 1; a <= 9; a++) cols.push({ k: 'a' + a, h: 'Acara ' + a, ia: ACARA[a].map(n => G[metric][n]).filter(x => x != null) });
-  cols.push({ k: 'tot', h: 'Keseluruhan', i: tot[metric] });
-  const rows = t.rows.map(r => {
-    const v = {};
-    cols.forEach(c => { if (c.ia) { let y = NaN; c.ia.forEach(i => { if (!ok(y)) y = num(r.v[i]); }); v[c.k] = y; } else if (c.i != null) v[c.k] = num(r.v[c.i]); });
-    return { nama: r.nama, nim: r.nim, kel: r.kel || '-', st: (o.by[r.nim] || {}).st || '', plug: o.plug, v, tx: {} };
-  });
-  return { cols, rows, main: 'tot', info: 'Nilai ' + metric + ' per acara' };
-}
-function dataFor(o, tab, f) {
-  return tab === 'akhir' ? dataAkhir(o) : tab === 'acara' ? dataAcara(o, f.acara) : tab === 'responsi' ? dataResponsi(o) : tab === 'project' ? dataProject(o) : dataRekap(o, f.metric);
-}
-
-// ---------- tabel dengan filter: per kelompok / per individu ----------
-function tabel(Dd, f, o, redraw) {
-  if (!Dd) return el('p', 'empty', 'Data belum tersedia untuk bagian ini.');
-  const km = f.mode === 'kel', mk = Dd.main, total = Dd.rows.length;
-  const cols = []; Dd.cols.forEach(c => { if (c.k === 'rank' && km) return; cols.push(c); if (c.subs && f.open[c.k]) c.subs.forEach(s => cols.push(Object.assign({}, s, { sub: true }))); });
-  const keys = []; Dd.cols.forEach(c => { keys.push(c); (c.subs || []).forEach(s => keys.push(s)); });
-  let rows = Dd.rows.filter(r => cocokQ(r, f.q) && (!f.kel || r.kel === f.kel) && stOk(r, f.st));
-  if (km) {
-    const g = grp(rows, r => r.kel);
-    rows = Object.keys(g).map(k => {
-      const m = g[k], pakai = m.filter(r => r.st !== 'GUGUR'), v = {}, src = pakai.length ? pakai : m;
-      keys.forEach(c => { v[c.k] = c.txt ? NaN : mean(src.map(r => r.v[c.k])); });
-      return { kel: k, st: '', ang: m, v, tx: {} };
-    });
-  }
-  const mv = r => ok(r.v[mk]) ? r.v[mk] : -1, gug = r => r.st === 'GUGUR' ? 1 : 0, nm = r => km ? '' : r.nama;
-  const urut = f.urut === 'nama' ? (a, b) => nm(a).localeCompare(nm(b)) : f.urut === 'tinggi' ? (a, b) => mv(b) - mv(a) : f.urut === 'rendah' ? (a, b) => mv(a) - mv(b) : (a, b) => kn(a.kel) - kn(b.kel) || nm(a).localeCompare(nm(b));
-  rows.sort((a, b) => gug(a) - gug(b) || urut(a, b));
-  const head = c => {
-    if (c.subs && c.subs.length) {
-      const b = el('button', 'xtg', (f.open[c.k] ? '▾ ' : '▸ ') + c.h); b.type = 'button'; b.title = 'Klik untuk ' + (f.open[c.k] ? 'menyembunyikan' : 'menampilkan') + ' sub komponen';
-      b.onclick = () => { f.open[c.k] = !f.open[c.k]; redraw(); };
-      return el('th', f.open[c.k] ? 'op' : '', b);
-    }
-    return el('th', c.sub ? 'sbh' : '', c.h, c.sub && ok(c.w) ? el('small', '', 'bobot ' + fmt(c.w) + '%') : null);
-  };
-  const th = el('tr', '', km ? [el('th', 'l', 'Kel'), el('th', 'l', 'Anggota')] : [el('th', 'l', 'Nama'), el('th', 'l', 'Kel')], cols.map(head));
-  const tb = rows.map(r => {
-    const first = km ? [el('td', 'l', r.kel), el('td', 'l', el('div', 'xnm', r.ang.map(a => el('div', '', btnNama({ nama: a.nama, nim: a.nim, plug: o.plug }), tagSt(a)))))]
-      : [el('td', 'l', btnNama(r), tagSt(r)), el('td', 'l', r.kel)];
-    return el('tr', r.st === 'GUGUR' ? 'gug' : '', first, cols.map(c => el('td', c.sub ? 'sbc' : '', c.txt ? (r.tx[c.k] || '') : fmt(r.v[c.k]))));
-  });
-  const aktif = rows.filter(r => r.st !== 'GUGUR'), ft = el('td', 'l', 'Rata-rata (' + aktif.length + ')'); ft.colSpan = 2;
-  const foot = el('tfoot', '', el('tr', '', ft, cols.map(c => el('td', '', c.txt ? '' : fmt(mean(aktif.map(r => r.v[c.k])))))));
-  return el('div', '', el('p', 'cat', (km ? rows.length + ' kelompok' : rows.length + ' dari ' + total + ' praktikan') + (Dd.info ? ' · ' + Dd.info : '') + ' · klik nama untuk melihat nilai' + (cols.some(c => c.subs && c.subs.length) ? ' · klik judul kolom bertanda ▸ untuk melihat sub komponen' : '')),
-    el('div', 'sc', el('table', 'dt', el('thead', '', th), el('tbody', '', tb), aktif.length ? foot : null)));
-}
-function panelTab(o, tab) {
-  const f = AS.f, tw = el('div'), bar = el('div', 'tool');
-  const draw = () => tw.replaceChildren(tabel(dataFor(o, tab, f), f, o, draw));
-  if (tab === 'acara') bar.append(sel(Object.keys(JUDUL_ACARA).map(a => [a, 'Acara ' + a + ' · ' + JUDUL_ACARA[a]]), f.acara, v => { f.acara = +v; draw(); }, 'Acara'));
-  if (tab === 'rekap') bar.append(seg([['kuis', 'Kuis'], ['tugas', 'Tugas']], f.metric, v => { f.metric = v; draw(); }));
-  bar.append(seg([['kel', 'Per kelompok'], ['ind', 'Per individu']], f.mode, v => { f.mode = v; draw(); }), cari(f.q, v => { f.q = v; draw(); }));
-  const ks = [...new Set(o.S.map(s => s.kel))].sort((a, b) => kn(a) - kn(b));
-  bar.append(sel([['', 'Semua kelompok'], ...ks.map(k => [k, 'Kelompok ' + k])], f.kel, v => { f.kel = v; draw(); }, 'Kelompok'), sel(ST_OPSI, f.st, v => { f.st = v; draw(); }, 'Status'),
-    sel([['kel', 'Urut kelompok'], ['nama', 'Nama A–Z'], ['tinggi', 'Nilai tertinggi'], ['rendah', 'Nilai terendah']], f.urut, v => { f.urut = v; draw(); }, 'Urutan'));
-  draw();
-  return el('section', 'panel', el('div', 'ph', el('h3', '', TAB_JUDUL[tab])), bar, tw);
-}
-
-// ---------- halaman per plug ----------
-function plugView() {
-  const o = AS.P[AS.plug], w = el('div');
-  if (!o) { w.append(el('section', 'panel', el('p', 'empty', AS.err[AS.plug] ? 'Gagal memuat Plug ' + AS.plug + ': ' + AS.err[AS.plug] : 'Memuat data Plug ' + AS.plug + '…'))); return w; }
-  const x = statPlug(o.S), K = x.kel;
-  const pill = n => { const a = o.asisten[n]; if (!a) return null; const r = n === 1 ? 'Kelompok 1–' + Math.min(3, K) : (K >= 4 ? 'Kelompok 4–' + K : ''); return el('div', 'asisten', foto(a), el('div', '', el('small', '', 'PJ ' + n + (r ? ' · ' + r : '')), el('b', '', a.nama))); };
-  const back = el('button', 'ghost', '← Kembali ke Dashboard'); back.onclick = () => { AS.v = 'dash'; renderAs(); };
-  w.append(el('section', 'hero', el('div', '', el('p', '', 'Penanggung jawab'), el('h2', '', 'Plug ' + o.plug), el('div', 'pjs', pill(1), pill(2))), back));
-  w.append(stripe([['Total praktikan', x.total], ['Laki-laki', x.L], ['Perempuan', x.P], ['Gugur', x.gugur], ['Magang', x.magang], ['Kelompok', x.kel], ['Rata-rata nilai akhir', fmt(x.rata)], ['Tertinggi', fmt(x.max)], ['Terendah', fmt(x.min)]]));
-  const gm = [['GUGUR', 'Gugur'], ['MAGANG', 'Magang']].map(z => ({ z, it: o.S.filter(s => s.st === z[0]) })).filter(g => g.it.length);
-  if (gm.length) w.append(el('section', 'panel xgm', gm.map(g => el('div', '', el('h3', '', g.z[1] + ' (' + g.it.length + ' orang)'), el('div', 'xchips', g.it.map(s => { const b = el('button', 'xchip', s.nama + ' · Kel ' + s.kel); b.onclick = () => lihat(s.nim, s.plug); return b; }))))));
-  const tabs = el('div', 'tabsb'); tabs.setAttribute('role', 'tablist');
-  Object.keys(TAB_JUDUL).forEach(id => { const b = el('button', '', TAB_JUDUL[id]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', AS.tab === id); b.onclick = () => { AS.tab = id; AS.f = Object.assign(resetF(id), { mode: AS.f.mode }); renderMainAs(); }; tabs.append(b); });
-  w.append(tabs, panelTab(o, AS.tab));
-  return w;
-}
-
-// ---------- kerangka mode asisten ----------
-function progres() {
-  const e = $('prog'); if (!e || !AS) return;
-  e.textContent = AS.mem ? 'Memuat data plug… ' + AS.sel + '/' + AS.tot : (AS.upd ? 'Diperbarui ' + new Date(AS.upd).toLocaleTimeString('id-ID') : '');
-}
-function topAs() {
-  const nav = el('nav', 'asnav'), item = (id, t) => { const b = el('button', AS.v === id ? 'on' : '', t); b.onclick = () => { AS.v = id; renderAs(); }; return b; };
-  nav.append(item('dash', 'Dashboard'), item('prak', 'Data Praktikan'), item('aslab', 'Data Asisten'));
-  const pr = el('small', 'mute'); pr.id = 'prog';
-  const r = el('button', 'ghost', 'Muat ulang'); r.onclick = () => muatSemua();
-  const o = el('button', 'ghost', 'Keluar'); o.onclick = keluar;
-  return el('header', 'asbar', el('div', 'brand2', 'APSI', el('small', '', 'Mode asisten · ' + AS.user.nama)), nav, el('div', 'asr', pr, r, o));
-}
-function renderMainAs(keep) {
-  if (!AS || D) return;
-  $('app').classList.add('as');
-  const body = AS.v === 'dash' ? dashView() : AS.v === 'prak' ? prakView() : AS.v === 'aslab' ? aslabView() : plugView();
-  $('main').replaceChildren(topAs(), body); progres();
-  if (!keep) window.scrollTo(0, 0);
-}
-const renderAs = keep => renderMainAs(keep);
-
-async function muatSemua() {
-  if (!AS || AS.mem) return;
-  const A = AS, list = A.plugs.slice();
-  A.mem = true; A.sel = 0; A.tot = list.length;
-  if (!D) renderAs(true);
-  const worker = async () => {
-    while (list.length) {
-      const p = list.shift();
-      try {
-        const d = await panggil({ ...A.cred, aksi: 'plug', plug: p });
-        if (!d.ok) throw new Error(d.message);
-        A.P[p] = derive(p, d); delete A.err[p];
-      } catch (e) { A.err[p] = e.message; }
-      A.sel++; progres();
-      if (AS === A && !D && (A.v === 'dash' || (A.v === 'plug' && A.plug === p))) renderMainAs(true);
+  const grup = rows.filter(r => r.nim === nim || (kelCol >= 0 && myKel !== '' && r.kel === myKel));
+  return {
+    nama: myName,
+    kelompok: myKel,
+    info: plugInfo,
+    asisten: cariAsisten_(v, hRow),
+    data: {
+      name: sh.getName(),
+      headers: keep.map(c => header[c]),
+      rows: listAll
+        ? rows.map(r => ({ nama: r.nama, nim: r.nim, kel: r.kel, jk: r.jk, st: r.st, me: false, v: r.v }))   // mode asisten: semua praktikan
+        : grup.map(r => ({ nama: r.nama, me: r.nim === nim, v: r.v }))
     }
   };
-  await Promise.all([worker(), worker(), worker(), worker()]);
-  A.mem = false; A.upd = Date.now();
-  if (AS === A && !D) renderAs(true);
-}
-function mulaiAsisten(d, c) {
-  AS = { cred: c, user: d.user, plugs: d.plugs || [], daftar: d.daftarAsisten || [], P: {}, err: {}, v: 'dash', plug: null, tab: 'akhir', f: resetF('akhir'),
-    fl: { q: '', plug: '', st: '' }, fp: { q: '', plug: '', st: '' }, sel: 0, tot: 0, mem: false, upd: null };
-  D = null; sessionStorage.removeItem('apsi_t'); tampil(); muatSemua();
 }
 
-// ---------- buka dashboard seorang praktikan (dari mode asisten) ----------
-async function lihat(target, plug, reload) {
-  const c = JSON.parse(sessionStorage.getItem('apsi'));
-  try {
-    const d = await panggil({ ...c, plug, target });
-    if (!d.ok) throw new Error(d.message);
-    D = d; sessionStorage.setItem('apsi_t', JSON.stringify({ nim: target, plug }));
-    if (!reload) view = 'home';
-    tampil();
-  } catch (e) { alert('Gagal membuka data: ' + e.message); }
-}
-function kembali() { D = null; sessionStorage.removeItem('apsi_t'); tampil(); }
-function muat() {
-  if (D && D.mode === 'asisten') { const t = bacaT(); if (t) lihat(t.nim, t.plug, true); }
-  else if (AS) muatSemua();
-  else masuk(JSON.parse(sessionStorage.getItem('apsi')), true);
-}
+// ====== MODE ASISTEN ======
+function asisten_(p) {
+  const nimA = String(p.nim || '').trim();
+  const namaA = ASISTEN[nimA];
+  if (!namaA) return { ok: false, message: 'NIM asisten tidak terdaftar.' };
+  const plug = String(p.plug || '').trim().toUpperCase();
 
-// ---------- navigasi & render (mode praktikan) ----------
-const JUDUL = { home: 'Beranda', responsi: 'ETS & EAS', project: 'Project Based', rekap: 'Rekap Nilai' };
-const isAcara = () => /^a\d$/.test(view);
-function nav() {
-  if (!D) return;
-  const n = $('nav'); n.replaceChildren();
-  const keluarBtn = () => { const o = el('button', 'ni out', 'Keluar'); o.onclick = keluar; return o; };
-  const item = (id, t) => { const b = el('button', 'ni' + (view === id ? ' on' : ''), t); b.onclick = () => { view = id; tampil(); }; return b; };
-  if (D.mode === 'asisten') { const b = el('button', 'ni', '← Kembali ke Mode Asisten'); b.onclick = kembali; n.append(b); }
-  n.append(item('home', 'Beranda'));
-  const sub = el('div', 'sub');
-  for (let a = 1; a <= 9; a++) {
-    const m = ACARA[a], b = el('button', view === 'a' + a ? 'on' : '', 'Acara ' + a, el('small', '', m.length > 1 ? 'Modul ' + m[0] + ' & ' + m[1] : 'Modul ' + m[0]));
-    b.title = JUDUL_ACARA[a];
-    b.onclick = () => { view = 'a' + a; tampil(); };
-    sub.append(b);
+  if (p.target) {   // buka dashboard salah satu praktikan
+    if (!plug) return { ok: false, message: 'Plug praktikan tidak diketahui.' };
+    const d = login_(plug, String(p.target).trim(), '', true);
+    if (d.ok) d.asistenLogin = { nim: nimA, nama: namaA };
+    return d;
   }
-  const tog = el('button', 'ni' + (isAcara() ? ' on' : ''), 'Nilai per Acara ▾');
-  const h = el('div', 'has-sub', tog, sub);
-  tog.onclick = () => h.classList.toggle('open');
-  n.append(h, item('responsi', 'ETS & EAS'), item('project', 'Project Based'), item('rekap', 'Rekap Nilai'), keluarBtn());
+  if (p.aksi === 'plug') return apiPlug_(plug);   // data lengkap satu plug
+
+  // login asisten (plug tidak perlu dipilih)
+  return {
+    ok: true, mode: 'asisten', view: 'dosen', user: { nim: nimA, nama: namaA },
+    daftarAsisten: Object.keys(ASISTEN).map(k => ({ nim: k, nama: ASISTEN[k] })),
+    plugs: Object.keys(PLUG_MAP).filter(k => PLUG_MAP[k] && PLUG_MAP[k].indexOf('ISI_') !== 0)
+  };
 }
 
-function tampil() {
-  $('app').classList.toggle('as', !D && !!AS);
-  $('login').hidden = true; $('app').hidden = false; $('side').classList.remove('open'); $('mbtn').setAttribute('aria-expanded', 'false'); nav();
-  if (!D) { renderMainAs(); return; }
-  const r = el('button', 'ghost', 'Muat ulang'); r.onclick = muat;
-  const kb = D.mode === 'asisten' ? el('button', 'ghost', '← Kembali') : null;
-  if (kb) kb.onclick = kembali;
-  const body = view === 'home' ? beranda() : isAcara() ? acaraView(+view.slice(1)) : view === 'responsi' ? responsiView() : view === 'project' ? projectView() : rekapView();
-  $('main').replaceChildren(el('div', 'top', el('h1', '', isAcara() ? 'Acara ' + view.slice(1) : JUDUL[view], D.mode === 'asisten' ? el('span', 'tag', 'Mode asisten') : null), el('div', 'ctl', kb, r)), body);
-  window.scrollTo(0, 0);
+// Semua tab + semua praktikan untuk satu plug
+function apiPlug_(plug) {
+  const id = PLUG_MAP[plug];
+  if (!id || id.indexOf('ISI_') === 0) return { ok: false, message: 'Data Plug ' + plug + ' belum tersedia.' };
+  const ss = SpreadsheetApp.openById(id);
+  const hasil = [];
+  ss.getSheets().forEach(sh => {
+    if (TAB_DISEMBUNYIKAN.indexOf(sh.getName()) >= 0) return;
+    const r = parseSheet_(sh, '', true);
+    if (r) hasil.push(r);
+  });
+  const S = susunTab_(hasil);
+  return { ok: true, plug: plug, asisten: S.asisten, tabs: S.tabs };
 }
-
-const tersimpan = sessionStorage.getItem('apsi');
-if (tersimpan) masuk(JSON.parse(tersimpan), false).then(() => { const t = bacaT(); if (t && AS) lihat(t.nim, t.plug); });
-</script>
-</body>
-</html>
