@@ -1708,13 +1708,13 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
         d.showModal();
       }
       function popupKeterangan() {
-        popup("Keterangan Nilai, baca dulu ya", el("ol", "", [
-          "Penambahan nilai poin sudah masuk dalam perhitungan nilai akhir, jadi tidak ditambahkan lagi.",
-          "Nilai katrol sudah didistribusikan sedemikian rupa sehingga nilai akhir disesuaikan dengan peer review, keaktifan, dan sikap praktikan selama menjalankan praktikum.",
-          "Karena itu, nilai akhir bisa berbeda dari hasil hitung manual komponen, dan bisa berbeda antaranggota kelompok.",
-          "“Nilai awal” adalah nilai sebelum ditambah poin keaktifan.",
-          "Cek dulu tombol “Lihat rincian nilai” dan menu Nilai per Acara untuk melihat bobot tiap komponen.",
-          "Kalau ada nilai yang kosong atau salah input, hubungi PJ plug kamu dengan menyebutkan nama, NIM, komponen yang dimaksud, dan buktinya.",
+        popup("Keterangan", el("ol", "", [
+          "Penambahan nilai poin sudah dimasukkan ke dalam perhitungan nilai akhir.",
+          "Pengkatrolan nilai sudah didistribusikan sedemikian rupa menyesuaikan dengan penilaian peer review, keaktifan, serta sikap praktikan selama menjalankan praktikum.",
+          "Bobot per komponen nilai dapat dilihat pada tombol "Rincian Bobot Penilaian".",
+          "“Nilai awal” adalah nilai sebelum ditambahkan dengan poin keaktifan.",
+          "Praktikan dapat mengunduh transkrip nilai apabila dibutuhkan.",
+          "Jika terdapat nilai yang kosong atau salah input, koordinasikan dengan PJ plug masing-masing dengan menyertakan nama, NIM, komponen yang dimaksud, dan buktinya.",
         ].map((t) => el("li", "", t))));
       }
       function popupRincian() {
@@ -2122,7 +2122,7 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
             ),
             D.tabs.rekap
               ? el("span", "aksi",
-                  Object.assign(el("button", "ghost", "Lihat rincian nilai"), { onclick: popupRincian }),
+                  Object.assign(el("button", "ghost", "Rincian Bobot Penilaian"), { onclick: popupRincian }),
                   Object.assign(el("button", "unduh", "Unduh transkrip PDF"), { onclick: unduhTranskrip }))
               : null,
           ),
