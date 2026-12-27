@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nilai Praktikum APSI</title>
+    <link rel="icon" type="image/png" href="logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="stylesheet"
@@ -1070,13 +1071,25 @@
       .dua .pb > .kr {
         flex: 1 0 auto;
       }
-    </style>
+    
+dialog{border:0;border-radius:20px;padding:20px;width:min(560px,92vw);max-height:86vh;overflow:auto;color:var(--ink);box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#13263f99}
+dialog h3{color:var(--navy);margin-bottom:10px}dialog ol{margin:0;padding-left:20px}dialog li{margin-bottom:8px}
+dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
+.rn{width:100%;border-collapse:collapse;font-size:13px}.rn th,.rn td{border:1px solid #cbbfa8;padding:7px 8px;text-align:center}.rn th{background:var(--navy);color:#fff}.rn td.kiri{text-align:left}
+#muat{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#fbf5eaf2;text-align:center;padding:24px}
+.putar{width:52px;height:52px;border-radius:50%;border:6px solid var(--p1);border-top-color:var(--o1);animation:putar .9s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.aksi{display:flex;gap:8px;flex-wrap:wrap}
+.logo{display:block;height:44px;width:auto;margin-bottom:8px;object-fit:contain}.logo.besar{height:96px;margin-bottom:auto;align-self:flex-start}
+</style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   </head>
   <body>
     <div class="lg" id="login">
       <div class="lgl">
+        <img class="logo besar" src="logo.png" alt="Logo APSI" onerror="this.remove()" />
         <p>Laboratorium Analisis &amp; Perancangan Sistem Informasi</p>
         <h1>Nilai Praktikum APSI</h1>
         <p>UPN “Veteran” Yogyakarta · 2026</p>
@@ -1111,7 +1124,7 @@
     <div class="app" id="app" hidden>
       <aside id="side">
         <div class="brandrow">
-          <div class="brand">APSI<small>Dashboard nilai praktikan</small></div>
+          <div class="brand"><img class="logo" src="logo.png" alt="" onerror="this.remove()" />APSI<small>Dashboard nilai praktikan</small></div>
           <button
             class="mbtn"
             id="mbtn"
@@ -1670,7 +1683,60 @@
           );
         return d;
       }
+      // ---------- loading & pop up ----------
+      function memuat(aktif) {
+        clearTimeout(memuat.t);
+        if ($("muat")) $("muat").remove();
+        if (!aktif) return;
+        const teks = el("b", "", "Sedang mengambil data nilaimu…");
+        const box = el("div", "", el("div", "putar"), teks, el("small", "", "Mohon tunggu, jangan tutup atau muat ulang halaman."));
+        box.id = "muat";
+        box.setAttribute("role", "status");
+        document.body.append(box);
+        memuat.t = setTimeout(() => (teks.textContent = "Masih memuat, server sedang sibuk…"), 8000);
+      }
+      function popup(judulP, isi) {
+        const d = document.createElement("dialog");
+        const ok = el("button", "unduh", "OK");
+        ok.onclick = () => d.close();
+        d.onclose = () => d.remove();
+        d.append(el("h3", "", judulP), isi, ok);
+        document.body.append(d);
+        d.showModal();
+      }
+      function popupKeterangan() {
+        popup("Keterangan Nilai, baca dulu ya", el("ol", "", [
+          "Penambahan nilai poin sudah masuk dalam perhitungan nilai akhir, jadi tidak ditambahkan lagi.",
+          "Nilai katrol sudah didistribusikan sedemikian rupa sehingga nilai akhir disesuaikan dengan peer review, keaktifan, dan sikap praktikan selama menjalankan praktikum.",
+          "Karena itu, nilai akhir bisa berbeda dari hasil hitung manual komponen, dan bisa berbeda antaranggota kelompok.",
+          "“Nilai awal” adalah nilai sebelum ditambah poin keaktifan.",
+          "Cek dulu tombol “Lihat rincian nilai” dan menu Nilai per Acara untuk melihat bobot tiap komponen.",
+          "Kalau ada nilai yang kosong atau salah input, hubungi PJ plug kamu dengan menyebutkan nama, NIM, komponen yang dimaksud, dan buktinya.",
+        ].map((t) => el("li", "", t))));
+      }
+      function popupRincian() {
+        const rk = D.tabs.rekap, me = own(rk), p = D.tabs.project;
+        const dariRekap = (k) => { const i = rk.headers.findIndex((h) => base(h) === k); return i < 0 || me.v[i] === "" ? "–" : isNaN(num(me.v[i])) ? me.v[i] : fmt(num(me.v[i])); };
+        const dariProject = (col) => (p && p.kolom ? tampilNilai(isiKol(p, own(p), col)) : "–");
+        const tb = dariProject(83), lr = dariProject(84);
+        const data = [
+          ["Project Based", dariRekap("project based"), [["Tugas Besar" + (tb === "–" ? "" : " (nilai " + tb + ")"), "30%"], ["Laporan Resmi" + (lr === "–" ? "" : " (nilai " + lr + ")"), "20%"]]],
+          ["Kuis", dariRekap("quiz"), [["Pretest", "5%"], ["Tugas Modul", "5%"]]],
+          ["Tugas", dariRekap("tugas"), [["Asistensi", "5%"], ["Laporan Sementara", "15%"]]],
+          ["UTS", dariRekap("ets"), [["Responsi tulis", "10%"]]],
+          ["UAS", dariRekap("eas"), [["Presentasi", "10%"]]],
+        ];
+        const tbody = el("tbody", "");
+        data.forEach(([nama, nilai, subs]) => subs.forEach((x, i) => {
+          const sel = (teks) => { const td = el("td", "", teks); td.rowSpan = subs.length; return td; };
+          tbody.append(el("tr", "", i ? null : sel(nama), el("td", "kiri", x[0]), el("td", "", x[1]), i ? null : sel(nilai)));
+        }));
+        popup("Rincian Nilai", el("div", "", el("table", "rn",
+          el("thead", "", el("tr", "", ["Komponen Penilaian", "Subkomponen", "Bobot", "Nilai"].map((h) => el("th", "", h)))), tbody),
+          el("p", "cat", "Nilai Pretest, Tugas Modul, Asistensi, dan Laporan Sementara per acara ada di menu Nilai per Acara.")));
+      }
       async function masuk(c, reload) {
+        memuat(true);
         $("err").textContent = "";
         $("go").disabled = true;
         try {
@@ -1695,6 +1761,7 @@
             $("err").textContent = e.message;
           }
         } finally {
+          memuat(false);
           $("go").disabled = false;
         }
       }
@@ -1712,7 +1779,9 @@
             sandi: $("sandi").value,
           },
           false,
-        );
+        ).then(() => {
+          if (D && D.mode !== "asisten") popupKeterangan();
+        });
       });
       function keluar() {
         sessionStorage.removeItem("apsi");
@@ -2049,9 +2118,9 @@
               ),
             ),
             D.tabs.rekap
-              ? Object.assign(el("button", "unduh", "Unduh transkrip PDF"), {
-                  onclick: unduhTranskrip,
-                })
+              ? el("span", "aksi",
+                  Object.assign(el("button", "ghost", "Lihat rincian nilai"), { onclick: popupRincian }),
+                  Object.assign(el("button", "unduh", "Unduh transkrip PDF"), { onclick: unduhTranskrip }))
               : null,
           ),
         );
@@ -2066,11 +2135,11 @@
           return i < 0 ? null : { v: me.v[i], w: bobot(t.headers[i]) };
         };
         const defs = [
-          ["ets", "ETS", "Responsi tulis"],
-          ["eas", "EAS", "Presentasi dan tanya jawab"],
-          ["quiz", "Quiz", "Pretest dan tugas modul"],
-          ["tugas", "Tugas", "Asistensi dan laporan sementara"],
-          ["project based", "Project Based", "Tugas besar dan laporan resmi"],
+          ["project based", "Project Based", "Tugas Besar 30% + Laporan Resmi 20%"],
+          ["quiz", "Kuis", "Pretest 5% + Tugas Modul 5%"],
+          ["tugas", "Tugas", "Asistensi 5% + Laporan Sementara 15%"],
+          ["ets", "UTS", "Responsi tulis 10%"],
+          ["eas", "UAS", "Presentasi 10%"],
         ];
         const rows = [];
         defs.forEach((d) => {
@@ -2087,7 +2156,7 @@
                 el(
                   "small",
                   "",
-                  d[2] + (isNaN(c.w) ? "" : " · bobot " + fmt(c.w) + "%"),
+                  d[2],
                 ),
               ),
               el("span", "big", c.v === "" ? "–" : fmt(num(c.v))),
