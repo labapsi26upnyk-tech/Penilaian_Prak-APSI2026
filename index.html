@@ -1083,6 +1083,9 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
 .aksi{display:flex;gap:8px;flex-wrap:wrap}
 .logo{display:block;height:44px;width:auto;margin-bottom:8px;object-fit:contain}.logo.besar{height:96px;margin-bottom:auto;align-self:flex-start}
 .logo,.logo.besar{height:auto;width:100%;background:#fff;border-radius:12px;padding:8px 10px}.logo.besar{width:min(300px,100%)}
+
+/* logo putih polos di atas navy */
+.logo,.logo.besar{background:none;border-radius:0;padding:4px 0;filter:brightness(0) invert(1)}
 </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -1705,13 +1708,13 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
         d.showModal();
       }
       function popupKeterangan() {
-        popup("Harap diperhatikan!", el("ol", "", [
-          "Penambahan nilai poin keaktifan sudah masuk dalam perhitungan nilai akhir, jadi tidak ditambahkan lagi.",
-          "Nilai katrol sudah didistribusikan sedemikian rupa dengan penyesuaian penilaian peer review, keaktifan, dan sikap praktikan selama menjalankan praktikum.",
-          "Bobot per komponen nilai dapat dilihat pada tombol Rincian Bobot komponen Nilai",
+        popup("Keterangan Nilai, baca dulu ya", el("ol", "", [
+          "Penambahan nilai poin sudah masuk dalam perhitungan nilai akhir, jadi tidak ditambahkan lagi.",
+          "Nilai katrol sudah didistribusikan sedemikian rupa sehingga nilai akhir disesuaikan dengan peer review, keaktifan, dan sikap praktikan selama menjalankan praktikum.",
+          "Karena itu, nilai akhir bisa berbeda dari hasil hitung manual komponen, dan bisa berbeda antaranggota kelompok.",
           "“Nilai awal” adalah nilai sebelum ditambah poin keaktifan.",
-          "Praktikan dapt mengunduh transkrip nilai apabila dibutuhkan.",
-          "Jika terdapat nilai yang kosong atau salah input, hubungi PJ plug masing-masing dengan menyebutkan nama, NIM, komponen yang dimaksud, dan buktinya.",
+          "Cek dulu tombol “Lihat rincian nilai” dan menu Nilai per Acara untuk melihat bobot tiap komponen.",
+          "Kalau ada nilai yang kosong atau salah input, hubungi PJ plug kamu dengan menyebutkan nama, NIM, komponen yang dimaksud, dan buktinya.",
         ].map((t) => el("li", "", t))));
       }
       function popupRincian() {
@@ -2119,7 +2122,7 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
             ),
             D.tabs.rekap
               ? el("span", "aksi",
-                  Object.assign(el("button", "ghost", "Rincian Bobot Penilaian"), { onclick: popupRincian }),
+                  Object.assign(el("button", "ghost", "Lihat rincian nilai"), { onclick: popupRincian }),
                   Object.assign(el("button", "unduh", "Unduh transkrip PDF"), { onclick: unduhTranskrip }))
               : null,
           ),
