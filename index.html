@@ -1454,7 +1454,7 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
         huruf(13);
         doc.text("Transkrip Nilai", 105, 45, { align: "center" });
         huruf(11);
-        doc.text("Praktikum Analisis & Perancangan Sistem Informasi", 105, 51, {
+        doc.text("Praktikum Analisis & Perancangan Sistem Industri", 105, 51, {
           align: "center",
         });
         const mine = D.info && D.info.ranking.find((x) => x.me);
@@ -1648,7 +1648,24 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
       }
 
       // ---------- login ----------
+      // Coba ulang otomatis saat server penuh. Jeda diacak supaya praktikan tidak mencoba lagi bersamaan.
+      const MAKS_COBA = 6;
       async function panggil(c) {
+        for (let n = 1; ; n++) {
+          try {
+            return await panggilSekali(c);
+          } catch (e) {
+            if (!e.ulang || n >= MAKS_COBA) throw e;
+            const t = document.querySelector("#muat b");
+            if (t) t.textContent = "Server sedang ramai, mencoba lagi otomatis (" + (n + 1) + "/" + MAKS_COBA + ")…";
+            const batas = Math.min(20000, 2000 * 2 ** (n - 1));
+            await new Promise((ok) => setTimeout(ok, batas / 2 + Math.random() * batas));
+          }
+        }
+      }
+      const galatRamai = () =>
+        Object.assign(new Error("Server sedang ramai. Tunggu sekitar 1 menit, lalu klik Lihat nilai lagi."), { ulang: true });
+      async function panggilSekali(c) {
         if (!API_URL || API_URL.indexOf("GANTI") >= 0)
           throw new Error(
             "API_URL di index.html belum diisi dengan URL Web App.",
@@ -1664,11 +1681,9 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
           });
           teks = await r.text();
         } catch (e) {
-          throw new Error(
-            e.name === "AbortError"
-              ? "Server terlalu lama merespons (lebih dari 60 detik). Coba lagi."
-              : 'Server tidak bisa dihubungi. Periksa URL Web App di index.html dan pastikan akses deployment "Siapa saja".',
-          );
+          if (e.name === "AbortError")
+            throw new Error("Server terlalu lama merespons (lebih dari 60 detik). Tunggu 1 menit, lalu coba lagi.");
+          throw galatRamai();
         } finally {
           clearTimeout(to);
         }
@@ -1676,9 +1691,12 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
         try {
           d = JSON.parse(teks);
         } catch (e) {
-          throw new Error(
-            'Server mengirim halaman, bukan data. Pastikan URL berakhiran /exec, akses "Siapa saja", dan kode Apps Script tidak error.',
-          );
+          console.error("Respons bukan JSON. Kalau terus terjadi: cek URL /exec, akses deployment, dan error di Code.gs.");
+          throw galatRamai();
+        }
+        if (d && d.ulang) {
+          console.error(d.message);
+          throw galatRamai();
         }
         if (d.ok && !d.tabs && d.view !== "dosen")
           throw new Error(
@@ -1708,13 +1726,13 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
         d.showModal();
       }
       function popupKeterangan() {
-        popup("Keterangan", el("ol", "", [
-          "Penambahan nilai poin sudah dimasukkan ke dalam perhitungan nilai akhir.",
-          "Pengkatrolan nilai sudah didistribusikan sedemikian rupa menyesuaikan dengan penilaian peer review, keaktifan, serta sikap praktikan selama menjalankan praktikum.",
-          "Bobot per komponen nilai dapat dilihat pada tombol Rincian Bobot Penilaian.",
-          "“Nilai awal” adalah nilai sebelum ditambahkan dengan poin keaktifan.",
-          "Praktikan dapat mengunduh transkrip nilai apabila dibutuhkan.",
-          "Jika terdapat nilai yang kosong atau salah input, koordinasikan dengan PJ plug masing-masing dengan menyertakan nama, NIM, komponen yang dimaksud, dan buktinya.",
+        popup("Keterangan Nilai, baca dulu ya", el("ol", "", [
+          "Penambahan nilai poin sudah masuk dalam perhitungan nilai akhir, jadi tidak ditambahkan lagi.",
+          "Nilai katrol sudah didistribusikan sedemikian rupa sehingga nilai akhir disesuaikan dengan peer review, keaktifan, dan sikap praktikan selama menjalankan praktikum.",
+          "Karena itu, nilai akhir bisa berbeda dari hasil hitung manual komponen, dan bisa berbeda antaranggota kelompok.",
+          "“Nilai awal” adalah nilai sebelum ditambah poin keaktifan.",
+          "Cek dulu tombol “Lihat rincian nilai” dan menu Nilai per Acara untuk melihat bobot tiap komponen.",
+          "Kalau ada nilai yang kosong atau salah input, hubungi PJ plug kamu dengan menyebutkan nama, NIM, komponen yang dimaksud, dan buktinya.",
         ].map((t) => el("li", "", t))));
       }
       function popupRincian() {
@@ -1746,12 +1764,16 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
           const d = await panggil(c);
           if (!d.ok) throw new Error(d.message);
           sessionStorage.setItem("apsi", JSON.stringify(c));
+          sessionStorage.removeItem("apsi_d");
           if (d.view === "dosen") {
             mulaiAsisten(d, c);
             return;
           }
           D = d;
           AS = null;
+          try {
+            sessionStorage.setItem("apsi_d", JSON.stringify({ t: Date.now(), d }));
+          } catch (e) {}
           clearInterval(timer);
           if (!reload) view = "home";
           tampil();
@@ -1787,6 +1809,7 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
         });
       });
       function keluar() {
+        sessionStorage.removeItem("apsi_d");
         sessionStorage.removeItem("apsi");
         sessionStorage.removeItem("apsi_t");
         D = null;
@@ -2122,7 +2145,7 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
             ),
             D.tabs.rekap
               ? el("span", "aksi",
-                  Object.assign(el("button", "ghost", "Rincian Bobot Penilaian"), { onclick: popupRincian }),
+                  Object.assign(el("button", "ghost", "Lihat rincian nilai"), { onclick: popupRincian }),
                   Object.assign(el("button", "unduh", "Unduh transkrip PDF"), { onclick: unduhTranskrip }))
               : null,
           ),
@@ -4351,7 +4374,15 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
       }
 
       const tersimpan = sessionStorage.getItem("apsi");
-      if (tersimpan)
+      // refresh halaman dalam 10 menit memakai data yang sudah diambil, tanpa memanggil server
+      let simpanan = null;
+      try {
+        simpanan = JSON.parse(sessionStorage.getItem("apsi_d"));
+      } catch (e) {}
+      if (tersimpan && simpanan && Date.now() - simpanan.t < 600000) {
+        D = simpanan.d;
+        tampil();
+      } else if (tersimpan)
         masuk(JSON.parse(tersimpan), false).then(() => {
           const t = bacaT();
           if (t && AS) lihat(t.nim, t.plug);
@@ -4361,4 +4392,3 @@ dialog .unduh{display:block;margin:14px 0 0 auto;min-width:110px}
 </script>
   </body>
 </html>
- 
